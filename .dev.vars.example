@@ -1,0 +1,2 @@
+TURNSTILE_SECRET_KEY=isi_lokal
+JWT_SECRET=isi_lokal

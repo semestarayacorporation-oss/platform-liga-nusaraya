@@ -1,0 +1,30 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "platform-liga-nusaraya",
+  "main": "src/index.js",
+  "compatibility_date": "2027-01-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.01
+    }
+  },
+  // Jalankan `wrangler d1 create liga_public_db` dan `wrangler d1 create liga_private_db`,
+  // lalu tambahkan field "database_id" asli pada masing-masing binding sebelum deploy remote.
+  "d1_databases": [
+    {
+      "binding": "PUBLIC_DB",
+      "database_name": "liga_public_db"
+    },
+    {
+      "binding": "PRIVATE_DB",
+      "database_name": "liga_private_db"
+    }
+  ]
+}

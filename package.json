@@ -1,0 +1,14 @@
+{
+  "name": "platform-liga-nusaraya",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Workers + Dual D1 platform untuk Liga Nusaraya",
+  "scripts": {
+    "dev": "wrangler dev --local",
+    "deploy": "wrangler deploy",
+    "types": "wrangler types",
+    "db:migrate:public:local": "wrangler d1 execute liga_public_db --local --file=./db/public/0001_init.sql",
+    "db:migrate:private:local": "wrangler d1 execute liga_private_db --local --file=./db/private/0001_init.sql"
+  }
+}
