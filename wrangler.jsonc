@@ -2,8 +2,12 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "platform-liga-nusaraya",
   "main": "src/index.js",
-  "compatibility_date": "2027-01-01",
+  "compatibility_date": "2026-12-31",
   "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
   "observability": {
     "enabled": true,
     "logs": {

@@ -1,0 +1,14 @@
+{
+  "province_code": "31",
+  "province_name": "DKI Jakarta",
+  "generated_at": "2027-01-01T00:00:00.000Z",
+  "regions": [
+    { "id": "31.74", "parent_id": "31", "level": "kota", "nama": "Kota Adm. Jakarta Selatan" },
+    { "id": "31.74.07", "parent_id": "31.74", "level": "kecamatan", "nama": "Kebayoran Baru" },
+    { "id": "31.74.07.1001", "parent_id": "31.74.07", "level": "kelurahan", "nama": "Senayan" },
+    { "id": "31.74.07.1001-RW01", "parent_id": "31.74.07.1001", "level": "rw", "nama": "RW 01 Senayan" },
+    { "id": "31.74.01", "parent_id": "31.74", "level": "kecamatan", "nama": "Tebet" },
+    { "id": "31.74.01.1001", "parent_id": "31.74.01", "level": "kelurahan", "nama": "Tebet Timur" },
+    { "id": "31.74.01.1001-RW03", "parent_id": "31.74.01.1001", "level": "rw", "nama": "RW 03 Tebet Timur" }
+  ]
+}

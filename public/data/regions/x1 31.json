@@ -1,0 +1,57 @@
+{
+  "province_code": "31",
+  "nama": "DKI Jakarta",
+  "slug": "dki-jakarta",
+  "sample": true,
+  "updated_at": "2027-01-01",
+  "cities": [
+    {
+      "id": "31.71",
+      "nama": "Kota Adm. Jakarta Pusat",
+      "districts": [
+        {
+          "id": "31.71.01",
+          "nama": "Gambir",
+          "villages": [
+            { "id": "31.71.01.1001", "nama": "Gambir" },
+            { "id": "31.71.01.1002", "nama": "Cideng" },
+            { "id": "31.71.01.1003", "nama": "Petojo Utara" }
+          ]
+        },
+        {
+          "id": "31.71.06",
+          "nama": "Menteng",
+          "villages": [
+            { "id": "31.71.06.1001", "nama": "Menteng" },
+            { "id": "31.71.06.1002", "nama": "Pegangsaan" },
+            { "id": "31.71.06.1003", "nama": "Cikini" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "31.74",
+      "nama": "Kota Adm. Jakarta Selatan",
+      "districts": [
+        {
+          "id": "31.74.01",
+          "nama": "Tebet",
+          "villages": [
+            { "id": "31.74.01.1001", "nama": "Tebet Timur" },
+            { "id": "31.74.01.1002", "nama": "Tebet Barat" },
+            { "id": "31.74.01.1003", "nama": "Menteng Dalam" }
+          ]
+        },
+        {
+          "id": "31.74.07",
+          "nama": "Kebayoran Baru",
+          "villages": [
+            { "id": "31.74.07.1001", "nama": "Senayan" },
+            { "id": "31.74.07.1002", "nama": "Melawai" },
+            { "id": "31.74.07.1003", "nama": "Kramat Pela" }
+          ]
+        }
+      ]
+    }
+  ]
+}

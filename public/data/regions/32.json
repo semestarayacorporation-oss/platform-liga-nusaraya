@@ -1,0 +1,14 @@
+{
+  "province_code": "32",
+  "province_name": "Jawa Barat",
+  "generated_at": "2027-01-01T00:00:00.000Z",
+  "regions": [
+    { "id": "32.73", "parent_id": "32", "level": "kota", "nama": "Kota Bandung" },
+    { "id": "32.73.02", "parent_id": "32.73", "level": "kecamatan", "nama": "Coblong" },
+    { "id": "32.73.02.1001", "parent_id": "32.73.02", "level": "kelurahan", "nama": "Dago" },
+    { "id": "32.73.02.1001-RW02", "parent_id": "32.73.02.1001", "level": "rw", "nama": "RW 02 Dago" },
+    { "id": "32.05", "parent_id": "32", "level": "kota", "nama": "Kabupaten Garut" },
+    { "id": "32.05.01", "parent_id": "32.05", "level": "kecamatan", "nama": "Tarogong Kidul" },
+    { "id": "32.05.01.1001", "parent_id": "32.05.01", "level": "kelurahan", "nama": "Sukagalih" }
+  ]
+}

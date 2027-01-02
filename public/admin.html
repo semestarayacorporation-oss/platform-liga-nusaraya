@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin RBAC — NusaRaya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    body {
+      background-color: #FAF8F4;
+      color: #13293D;
+      font-family: "Inter", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-display { font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .card {
+      background-color: #FFFFFF;
+      border: 1px solid rgba(19, 41, 61, 0.09);
+      box-shadow: 0 1px 2px rgba(19, 41, 61, 0.04), 0 8px 24px -12px rgba(19, 41, 61, 0.08);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div class="h-1 w-full bg-gradient-to-r from-[#B9382C] via-[#13293D] to-[#D49A2A]"></div>
+
+  <header class="sticky top-0 z-40 bg-[#13293D] text-white border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-[#B9382C] flex items-center justify-center font-display font-extrabold text-sm">NR</div>
+        <div class="leading-tight">
+          <div class="font-display font-extrabold text-[15px]">NusaRaya Admin Console</div>
+          <div class="text-[11px] text-white/70">RBAC Ketat · PRIVATE_DB &amp; Buku Kas 4 Kantong</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a href="/dashboard.html" class="text-[12px] font-medium text-white/80 hover:text-white px-3 py-1.5 rounded-lg bg-white/10">Dashboard Warga</a>
+        <a href="/" class="hidden sm:inline text-[12px] font-medium text-white/70 hover:text-white px-2.5 py-1.5">Beranda</a>
+        <button id="btn-logout" type="button" class="text-[12px] font-semibold bg-[#B9382C] hover:bg-[#9F2E23] px-3 py-1.5 rounded-lg">Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl px-4 py-3 text-[13px] font-medium shadow-lg border"></div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div id="view-loading" class="card rounded-2xl p-10 text-center text-[14px] text-[#486075]">
+      Memverifikasi hak akses Admin RBAC…
+    </div>
+
+    <div id="view-denied" class="hidden card rounded-2xl p-8 max-w-lg mx-auto text-center">
+      <div class="w-12 h-12 rounded-2xl bg-[#FDF2F0] text-[#B9382C] flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="shield-x" class="w-6 h-6"></i>
+      </div>
+      <h1 class="font-display font-extrabold text-xl text-[#13293D]">Akses Khusus Admin</h1>
+      <p id="denied-message" class="mt-2 text-[13px] text-[#486075]">
+        Halaman ini hanya dapat diakses oleh akun ber-role <strong>admin</strong> melalui sesi revocable yang sah.
+      </p>
+      <div class="mt-5 flex justify-center gap-3">
+        <a href="/dashboard.html" class="bg-[#13293D] text-white text-[13px] font-semibold px-4 py-2 rounded-lg">Masuk / Kembali ke Dashboard</a>
+      </div>
+    </div>
+
+    <section id="view-admin" class="hidden space-y-6">
+      <!-- Tabs -->
+      <div class="flex gap-2 overflow-x-auto pb-1" id="admin-tabs">
+        <button type="button" data-tab="overview" class="admin-tab shrink-0 px-4 py-2 rounded-xl text-[13px] font-semibold bg-[#13293D] text-white">Ringkasan 4 Kantong</button>
+        <button type="button" data-tab="ledger" class="admin-tab shrink-0 px-4 py-2 rounded-xl text-[13px] font-medium bg-white border border-[#13293D]/12 text-[#486075]">Buku Kas &amp; HPP</button>
+        <button type="button" data-tab="orders" class="admin-tab shrink-0 px-4 py-2 rounded-xl text-[13px] font-medium bg-white border border-[#13293D]/12 text-[#486075]">Verifikasi Lvl 3 &amp; B2B</button>
+        <button type="button" data-tab="payouts" class="admin-tab shrink-0 px-4 py-2 rounded-xl text-[13px] font-medium bg-white border border-[#13293D]/12 text-[#486075]">Payout Agen</button>
+      </div>
+
+      <!-- Panel: Overview -->
+      <div id="panel-overview" class="admin-panel space-y-5">
+        <div class="grid sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          <div class="card rounded-2xl p-4"><div class="text-[11px] font-semibold uppercase text-[#486075]">Total Users</div><div id="c-users" class="mt-1 font-display font-extrabold text-2xl tabular-nums">0</div></div>
+          <div class="card rounded-2xl p-4"><div class="text-[11px] font-semibold uppercase text-[#486075]">Sesi Aktif</div><div id="c-sessions" class="mt-1 font-display font-extrabold text-2xl tabular-nums text-[#1F6E5C]">0</div></div>
+          <div class="card rounded-2xl p-4"><div class="text-[11px] font-semibold uppercase text-[#486075]">Order Lvl3/B2B</div><div id="c-orders" class="mt-1 font-display font-extrabold text-2xl tabular-nums text-[#2B6CB0]">0</div></div>
+          <div class="card rounded-2xl p-4"><div class="text-[11px] font-semibold uppercase text-[#486075]">Entri Ledger</div><div id="c-ledger" class="mt-1 font-display font-extrabold text-2xl tabular-nums">0</div></div>
+          <div class="card rounded-2xl p-4"><div class="text-[11px] font-semibold uppercase text-[#486075]">Payout Agen</div><div id="c-payouts" class="mt-1 font-display font-extrabold text-2xl tabular-nums text-[#C05621]">0</div></div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4">
+          <div class="card rounded-2xl p-5"><div class="text-[12px] text-[#486075]">Total Gross (Posted)</div><div id="t-gross" class="mt-1 font-display font-extrabold text-2xl tabular-nums">Rp 0</div></div>
+          <div class="card rounded-2xl p-5"><div class="text-[12px] text-[#486075]">Total HPP Vendor Internal</div><div id="t-hpp" class="mt-1 font-display font-extrabold text-2xl tabular-nums text-[#B9382C]">Rp 0</div></div>
+          <div class="card rounded-2xl p-5"><div class="text-[12px] text-[#486075]">Net Margin (Dasar 4 Kantong)</div><div id="t-net" class="mt-1 font-display font-extrabold text-2xl tabular-nums text-[#1F6E5C]">Rp 0</div></div>
+        </div>
+
+        <div class="card rounded-2xl p-6">
+          <h2 class="font-display font-bold text-lg mb-4">Alokasi 4 Kantong (40% / 30% / 20% / 10%)</h2>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-4 rounded-xl bg-[#13293D]/5 border border-[#13293D]/15"><div class="text-[11px] font-bold uppercase text-[#13293D]">1. Founder &amp; Ops (40%)</div><div id="p-founder" class="mt-1 font-display font-extrabold text-xl tabular-nums">Rp 0</div></div>
+            <div class="p-4 rounded-xl bg-[#D49A2A]/12 border border-[#D49A2A]/30"><div class="text-[11px] font-bold uppercase text-[#9A6B12]">2. Pool Fee Agen (30%)</div><div id="p-agent" class="mt-1 font-display font-extrabold text-xl tabular-nums">Rp 0</div></div>
+            <div class="p-4 rounded-xl bg-[#1F6E5C]/10 border border-[#1F6E5C]/25"><div class="text-[11px] font-bold uppercase text-[#1F6E5C]">3. Kas Aksi Wilayah (20%)</div><div id="p-region" class="mt-1 font-display font-extrabold text-xl tabular-nums">Rp 0</div></div>
+            <div class="p-4 rounded-xl bg-[#2B6CB0]/10 border border-[#2B6CB0]/25"><div class="text-[11px] font-bold uppercase text-[#2B6CB0]">4. Pajak &amp; Audit (10%)</div><div id="p-tax" class="mt-1 font-display font-extrabold text-xl tabular-nums">Rp 0</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel: Ledger & HPP -->
+      <div id="panel-ledger" class="admin-panel hidden space-y-5">
+        <div class="card rounded-2xl p-6">
+          <h2 class="font-display font-bold text-lg">Catat Transaksi Buku Kas &amp; Hitung 4 Kantong Otomatis</h2>
+          <form id="form-ledger" class="mt-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5 items-end">
+            <div>
+              <label class="block text-[11px] font-semibold uppercase text-[#486075] mb-1">Sumber Tipe</label>
+              <select id="ldg-sumber" class="w-full rounded-lg border border-[#13293D]/15 bg-[#FAF8F4] px-3 py-2 text-[13px]">
+                <option value="verifikasi_lvl3">verifikasi_lvl3</option>
+                <option value="b2b_project">b2b_project</option>
+                <option value="sponsor_wilayah">sponsor_wilayah</option>
+                <option value="iklan">iklan</option>
+                <option value="crowdfunding">crowdfunding</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold uppercase text-[#486075] mb-1">Gross Amount (IDR)</label>
+              <input id="ldg-gross" type="number" min="0" required value="500000" class="w-full rounded-lg border border-[#13293D]/15 bg-[#FAF8F4] px-3 py-2 text-[13px] tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold uppercase text-[#486075] mb-1">HPP Vendor Internal (IDR)</label>
+              <input id="ldg-hpp" type="number" min="0" required value="100000" class="w-full rounded-lg border border-[#13293D]/15 bg-[#FAF8F4] px-3 py-2 text-[13px] tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold uppercase text-[#486075] mb-1">Kode Provinsi</label>
+              <input id="ldg-prov" type="text" maxlength="2" value="31" class="w-full rounded-lg border border-[#13293D]/15 bg-[#FAF8F4] px-3 py-2 text-[13px]" />
+            </div>
+            <div class="sm:col-span-2 lg:col-span-3">
+              <label class="block text-[11px] font-semibold uppercase text-[#486075] mb-1">Deskripsi</label>
+              <input id="ldg-desc" type="text" maxlength="240" placeholder="Keterangan transaksi internal" class="w-full rounded-lg border border-[#13293D]/15 bg-[#FAF8F4] px-3 py-2 text-[13px]" />
+            </div>
+            <button type="submit" class="bg-[#13293D] hover:bg-[#1E3A54] text-white text-[13px] font-semibold py-2 px-4 rounded-lg">
+              Simpan &amp; Hitung
+            </button>
+          </form>
+        </div>
+
+        <div class="card rounded-2xl p-6 overflow-x-auto">
+          <h3 class="font-display font-bold text-base mb-3">Daftar Buku Kas (`financial_ledger`)</h3>
+          <table class="w-full text-left text-[12px] min-w-[820px]">
+            <thead class="border-b border-[#13293D]/10 text-[#486075] uppercase text-[11px]">
+              <tr>
+                <th class="py-2 pr-3">Ref</th>
+                <th class="py-2 pr-3">Sumber</th>
+                <th class="py-2 pr-3">Gross</th>
+                <th class="py-2 pr-3">HPP</th>
+                <th class="py-2 pr-3">Net Margin</th>
+                <th class="py-2 pr-3">40% Fnd</th>
+                <th class="py-2 pr-3">30% Agen</th>
+                <th class="py-2 pr-3">20% Wil</th>
+                <th class="py-2 pr-3">10% Pjk</th>
+                <th class="py-2">Status</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-body" class="divide-y divide-[#13293D]/8"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Panel: Orders -->
+      <div id="panel-orders" class="admin-panel hidden">
+        <div class="card rounded-2xl p-6 overflow-x-auto">
+          <h2 class="font-display font-bold text-lg mb-4">Moderasi Verifikasi Level 3 &amp; Order B2B</h2>
+          <table class="w-full text-left text-[12px] min-w-[780px]">
+            <thead class="border-b border-[#13293D]/10 text-[#486075] uppercase text-[11px]">
+              <tr>
+                <th class="py-2 pr-3">Ref</th>
+                <th class="py-2 pr-3">User</th>
+                <th class="py-2 pr-3">Paket Layanan</th>
+                <th class="py-2 pr-3">Pembayaran</th>
+                <th class="py-2 pr-3">Verifikasi</th>
+                <th class="py-2 pr-3">Aksi Cepat</th>
+              </tr>
+            </thead>
+            <tbody id="orders-body" class="divide-y divide-[#13293D]/8"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Panel: Payouts -->
+      <div id="panel-payouts" class="admin-panel hidden">
+        <div class="card rounded-2xl p-6 overflow-x-auto">
+          <h2 class="font-display font-bold text-lg mb-4">Manajemen Payout Fee Agen</h2>
+          <table class="w-full text-left text-[12px] min-w-[720px]">
+            <thead class="border-b border-[#13293D]/10 text-[#486075] uppercase text-[11px]">
+              <tr>
+                <th class="py-2 pr-3">Ref</th>
+                <th class="py-2 pr-3">Agen</th>
+                <th class="py-2 pr-3">Jenis Fee</th>
+                <th class="py-2 pr-3">Pengali</th>
+                <th class="py-2 pr-3">Nominal</th>
+                <th class="py-2 pr-3">Status</th>
+                <th class="py-2">Ubah Status</th>
+              </tr>
+            </thead>
+            <tbody id="payouts-body" class="divide-y divide-[#13293D]/8"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      const idr = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
+
+      function toast(msg, isErr = false) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.className = isErr
+          ? "fixed bottom-5 right-5 z-50 max-w-sm rounded-xl px-4 py-3 text-[13px] font-medium shadow-lg border bg-[#FDF2F0] border-[#B9382C]/30 text-[#9F2E23]"
+          : "fixed bottom-5 right-5 z-50 max-w-sm rounded-xl px-4 py-3 text-[13px] font-medium shadow-lg border bg-[#13293D] border-[#13293D] text-white";
+        el.classList.remove("hidden");
+        setTimeout(() => el.classList.add("hidden"), 3500);
+      }
+
+      async function api(path, opts = {}) {
+        const res = await fetch(path, {
+          credentials: "same-origin",
+          headers: { "content-type": "application/json", accept: "application/json", ...(opts.headers || {}) },
+          ...opts,
+        });
+        const data = await res.json().catch(() => ({ ok: false, error: "invalid_response" }));
+        return { status: res.status, data };
+      }
+
+      function switchTab(tab) {
+        document.querySelectorAll(".admin-panel").forEach((p) => p.classList.add("hidden"));
+        document.getElementById(`panel-${tab}`)?.classList.remove("hidden");
+        document.querySelectorAll(".admin-tab").forEach((b) => {
+          b.className = b.dataset.tab === tab
+            ? "admin-tab shrink-0 px-4 py-2 rounded-xl text-[13px] font-semibold bg-[#13293D] text-white"
+            : "admin-tab shrink-0 px-4 py-2 rounded-xl text-[13px] font-medium bg-white border border-[#13293D]/12 text-[#486075]";
+        });
+      }
+
+      async function loadAll() {
+        const [ov, ldg, ord, pay] = await Promise.all([
+          api("/api/admin/overview"),
+          api("/api/admin/ledger"),
+          api("/api/admin/orders"),
+          api("/api/admin/payouts"),
+        ]);
+
+        if (ov.status === 401 || ov.status === 403) {
+          document.getElementById("view-loading").classList.add("hidden");
+          document.getElementById("view-admin").classList.add("hidden");
+          document.getElementById("view-denied").classList.remove("hidden");
+          document.getElementById("denied-message").textContent =
+            ov.status === 401
+              ? "Anda belum login. Silakan masuk terlebih dahulu dengan akun ber-role admin."
+              : "Akses ditolak (403): akun Anda saat ini bukan admin.";
+          if (window.lucide) window.lucide.createIcons();
+          return false;
+        }
+
+        document.getElementById("view-loading").classList.add("hidden");
+        document.getElementById("view-denied").classList.add("hidden");
+        document.getElementById("view-admin").classList.remove("hidden");
+
+        const c = ov.data.counts || {};
+        const t = ov.data.ledger_totals || {};
+        document.getElementById("c-users").textContent = c.users ?? 0;
+        document.getElementById("c-sessions").textContent = c.active_sessions ?? 0;
+        document.getElementById("c-orders").textContent = c.verifications_orders ?? 0;
+        document.getElementById("c-ledger").textContent = c.financial_ledger ?? 0;
+        document.getElementById("c-payouts").textContent = c.agent_wallets_payouts ?? 0;
+
+        document.getElementById("t-gross").textContent = idr(t.total_gross);
+        document.getElementById("t-hpp").textContent = idr(t.total_hpp);
+        document.getElementById("t-net").textContent = idr(t.total_net_margin);
+        document.getElementById("p-founder").textContent = idr(t.total_founder);
+        document.getElementById("p-agent").textContent = idr(t.total_agent_pool);
+        document.getElementById("p-region").textContent = idr(t.total_region_fund);
+        document.getElementById("p-tax").textContent = idr(t.total_tax_reserve);
+
+        document.getElementById("ledger-body").innerHTML = (ldg.data.entries || [])
+          .map(
+            (e) => `
+              <tr>
+                <td class="py-2 pr-3 font-mono">${esc(e.entry_ref)}</td>
+                <td class="py-2 pr-3">${esc(e.sumber_tipe)}</td>
+                <td class="py-2 pr-3 tabular-nums">${idr(e.gross_amount)}</td>
+                <td class="py-2 pr-3 tabular-nums text-[#B9382C]">${idr(e.hpp_vendor_internal)}</td>
+                <td class="py-2 pr-3 tabular-nums font-semibold text-[#1F6E5C]">${idr(e.net_margin)}</td>
+                <td class="py-2 pr-3 tabular-nums">${idr(e.split_founder)}</td>
+                <td class="py-2 pr-3 tabular-nums">${idr(e.split_agent_pool)}</td>
+                <td class="py-2 pr-3 tabular-nums">${idr(e.split_region_fund)}</td>
+                <td class="py-2 pr-3 tabular-nums">${idr(e.split_tax_reserve)}</td>
+                <td class="py-2"><span class="px-2 py-0.5 rounded-full bg-[#FAF8F4] border border-[#13293D]/15">${esc(e.status)}</span></td>
+              </tr>`
+          )
+          .join("");
+
+        document.getElementById("orders-body").innerHTML = (ord.data.orders || [])
+          .map(
+            (o) => `
+              <tr>
+                <td class="py-2 pr-3 font-mono">${esc(o.reference_code)}</td>
+                <td class="py-2 pr-3">${esc(o.user_nama || o.user_id)}</td>
+                <td class="py-2 pr-3">${esc(o.paket_layanan)}</td>
+                <td class="py-2 pr-3">${esc(o.status_pembayaran)}</td>
+                <td class="py-2 pr-3 font-semibold">${esc(o.status_verifikasi)}</td>
+                <td class="py-2 pr-3 space-x-1">
+                  <button type="button" data-ord-id="${esc(o.id)}" data-verif="approved" class="ord-btn px-2 py-1 rounded bg-[#1F6E5C] text-white text-[11px] font-semibold">Setujui</button>
+                  <button type="button" data-ord-id="${esc(o.id)}" data-verif="in_review" class="ord-btn px-2 py-1 rounded bg-[#2B6CB0] text-white text-[11px] font-semibold">Tinjau</button>
+                  <button type="button" data-ord-id="${esc(o.id)}" data-verif="rejected" class="ord-btn px-2 py-1 rounded bg-[#B9382C] text-white text-[11px] font-semibold">Tolak</button>
+                </td>
+              </tr>`
+          )
+          .join("");
+
+        document.getElementById("payouts-body").innerHTML = (pay.data.payouts || [])
+          .map(
+            (p) => `
+              <tr>
+                <td class="py-2 pr-3 font-mono">${esc(p.reference_code)}</td>
+                <td class="py-2 pr-3">${esc(p.agent_nama || p.agent_user_id)}</td>
+                <td class="py-2 pr-3">${esc(p.jenis_fee)}</td>
+                <td class="py-2 pr-3 tabular-nums">${esc(p.multiplier)}x</td>
+                <td class="py-2 pr-3 tabular-nums font-semibold">${idr(p.nominal)}</td>
+                <td class="py-2 pr-3">${esc(p.status)}</td>
+                <td class="py-2 space-x-1">
+                  <button type="button" data-pay-id="${esc(p.id)}" data-pstatus="available" class="pay-btn px-2 py-1 rounded bg-[#D49A2A] text-white text-[11px] font-semibold">Available</button>
+                  <button type="button" data-pay-id="${esc(p.id)}" data-pstatus="paid" class="pay-btn px-2 py-1 rounded bg-[#1F6E5C] text-white text-[11px] font-semibold">Paid</button>
+                </td>
+              </tr>`
+          )
+          .join("");
+
+        if (window.lucide) window.lucide.createIcons();
+        return true;
+      }
+
+      document.getElementById("admin-tabs").addEventListener("click", (e) => {
+        const btn = e.target.closest(".admin-tab");
+        if (btn?.dataset.tab) switchTab(btn.dataset.tab);
+      });
+
+      document.getElementById("form-ledger").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const { data } = await api("/api/admin/ledger", {
+          method: "POST",
+          body: JSON.stringify({
+            sumber_tipe: document.getElementById("ldg-sumber").value,
+            gross_amount: Number(document.getElementById("ldg-gross").value),
+            hpp_vendor_internal: Number(document.getElementById("ldg-hpp").value),
+            province_code: document.getElementById("ldg-prov").value.trim(),
+            deskripsi: document.getElementById("ldg-desc").value.trim(),
+          }),
+        });
+        if (!data.ok) return toast(data.message || data.error, true);
+        toast(data.message);
+        await loadAll();
+      });
+
+      document.addEventListener("click", async (e) => {
+        const ordBtn = e.target.closest(".ord-btn");
+        if (ordBtn) {
+          const id = ordBtn.dataset.ordId;
+          const verif = ordBtn.dataset.verif;
+          const status = verif === "approved" ? "completed" : verif === "rejected" ? "cancelled" : "in_progress";
+          const { data } = await api(`/api/admin/orders/${encodeURIComponent(id)}`, {
+            method: "PATCH",
+            body: JSON.stringify({ status_verifikasi: verif, status }),
+          });
+          if (!data.ok) return toast(data.message || data.error, true);
+          toast(`Order diperbarui: ${verif}`);
+          await loadAll();
+          return;
+        }
+        const payBtn = e.target.closest(".pay-btn");
+        if (payBtn) {
+          const id = payBtn.dataset.payId;
+          const st = payBtn.dataset.pstatus;
+          const { data } = await api(`/api/admin/payouts/${encodeURIComponent(id)}`, {
+            method: "PATCH",
+            body: JSON.stringify({ status: st }),
+          });
+          if (!data.ok) return toast(data.message || data.error, true);
+          toast(`Payout diperbarui: ${st}`);
+          await loadAll();
+        }
+      });
+
+      document.getElementById("btn-logout").addEventListener("click", async () => {
+        await api("/api/auth/logout", { method: "POST" });
+        window.location.href = "/dashboard.html";
+      });
+
+      loadAll();
+    })();
+  </script>
+</body>
+</html>

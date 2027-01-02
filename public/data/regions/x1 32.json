@@ -1,0 +1,57 @@
+{
+  "province_code": "32",
+  "nama": "Jawa Barat",
+  "slug": "jawa-barat",
+  "sample": true,
+  "updated_at": "2027-01-01",
+  "cities": [
+    {
+      "id": "32.73",
+      "nama": "Kota Bandung",
+      "districts": [
+        {
+          "id": "32.73.02",
+          "nama": "Coblong",
+          "villages": [
+            { "id": "32.73.02.1001", "nama": "Dago" },
+            { "id": "32.73.02.1002", "nama": "Lebakgede" },
+            { "id": "32.73.02.1003", "nama": "Sadang Serang" }
+          ]
+        },
+        {
+          "id": "32.73.09",
+          "nama": "Sumur Bandung",
+          "villages": [
+            { "id": "32.73.09.1001", "nama": "Braga" },
+            { "id": "32.73.09.1002", "nama": "Babakan Ciamis" },
+            { "id": "32.73.09.1003", "nama": "Kebon Pisang" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "32.05",
+      "nama": "Kabupaten Garut",
+      "districts": [
+        {
+          "id": "32.05.01",
+          "nama": "Tarogong Kidul",
+          "villages": [
+            { "id": "32.05.01.1001", "nama": "Sukagalih" },
+            { "id": "32.05.01.1002", "nama": "Haurpanggung" },
+            { "id": "32.05.01.1003", "nama": "Jayawaras" }
+          ]
+        },
+        {
+          "id": "32.05.02",
+          "nama": "Garut Kota",
+          "villages": [
+            { "id": "32.05.02.1001", "nama": "Regol" },
+            { "id": "32.05.02.1002", "nama": "Pakuwon" },
+            { "id": "32.05.02.1003", "nama": "Kota Kulon" }
+          ]
+        }
+      ]
+    }
+  ]
+}

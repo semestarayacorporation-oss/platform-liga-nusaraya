@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Peran — NusaRaya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <!-- Cloudflare Turnstile -->
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <style>
+    body {
+      background-color: #FAF8F4;
+      color: #13293D;
+      font-family: "Inter", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-display { font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .card {
+      background-color: #FFFFFF;
+      border: 1px solid rgba(19, 41, 61, 0.09);
+      box-shadow: 0 1px 2px rgba(19, 41, 61, 0.04), 0 8px 24px -12px rgba(19, 41, 61, 0.08);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div class="h-1 w-full bg-gradient-to-r from-[#13293D] via-[#B9382C] to-[#1F6E5C]"></div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 bg-[#FAF8F4]/95 backdrop-blur border-b border-[#13293D]/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-3 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-[#13293D] flex items-center justify-center">
+          <svg viewBox="0 0 36 36" class="w-5 h-5" fill="none" aria-label="Logo NusaRaya">
+            <path d="M8 27V9L20 27V9" stroke="#FAF8F4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M22 27V17.5C22 14.5 24 12.5 26.8 12.5H28" stroke="#FAF8F4" stroke-width="3" stroke-linecap="round" />
+            <circle cx="27.5" cy="9" r="3" fill="#B9382C" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-display font-extrabold text-[16px] tracking-tight">Nusa<span class="text-[#B9382C]">Raya</span></div>
+          <div class="text-[11px] text-[#486075]">Dashboard Peran &amp; Kontribusi</div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a href="/" class="text-[12px] sm:text-[13px] font-medium text-[#486075] hover:text-[#13293D] inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-white transition-colors">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Beranda Publik</span>
+        </a>
+        <div id="header-user-actions" class="hidden items-center gap-2">
+          <span id="badge-role" class="text-[11px] font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full bg-[#13293D] text-white">user</span>
+          <button id="btn-logout" type="button" class="text-[12px] font-semibold text-[#B9382C] hover:bg-[#FDF2F0] px-3 py-1.5 rounded-lg border border-[#B9382C]/20 inline-flex items-center gap-1.5">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span>Keluar</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl px-4 py-3 text-[13px] font-medium shadow-lg border"></div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Loading State -->
+    <div id="view-loading" class="card rounded-2xl p-10 text-center text-[14px] text-[#486075]">
+      Memeriksa sesi aktif…
+    </div>
+
+    <!-- AUTH VIEW: Login / Daftar dengan Cloudflare Turnstile -->
+    <section id="view-auth" class="hidden max-w-lg mx-auto py-4">
+      <div class="card rounded-2xl p-6 sm:p-8">
+        <div class="flex items-center gap-2 mb-6 p-1 bg-[#FAF8F4] rounded-xl border border-[#13293D]/10">
+          <button id="tab-login" type="button" class="flex-1 py-2 rounded-lg text-[13px] font-semibold bg-white text-[#13293D] shadow-sm transition-all">
+            Masuk
+          </button>
+          <button id="tab-register" type="button" class="flex-1 py-2 rounded-lg text-[13px] font-medium text-[#486075] hover:text-[#13293D] transition-all">
+            Daftar Baru
+          </button>
+        </div>
+
+        <h1 id="auth-heading" class="font-display font-extrabold text-2xl text-[#13293D]">Masuk ke NusaRaya</h1>
+        <p id="auth-subtitle" class="mt-1 text-[13px] text-[#486075]">
+          Gunakan akun terdaftar untuk mengakses Klaim RW, Polling, Validasi Level 1–3, Bursa Kebutuhan, dan Aksi Nusa.
+        </p>
+
+        <div id="auth-error" class="hidden mt-4 p-3 rounded-xl bg-[#FDF2F0] border border-[#B9382C]/25 text-[12px] text-[#9F2E23]"></div>
+
+        <!-- Form Login -->
+        <form id="form-login" class="mt-5 space-y-4">
+          <div>
+            <label for="login-email" class="block text-[12px] font-semibold text-[#13293D] mb-1">Email</label>
+            <input id="login-email" type="email" required autocomplete="email" placeholder="nama@domain.id"
+              class="w-full rounded-lg border border-[#13293D]/15 bg-[#FAF8F4] px-3.5 py-2.5 text-[14px] focus:outline-none focus:ring-2 focus:ring-[#13293D]/20" />
+          </div>
+          <div>
+            <label for="login-password" class="block text-[12px] font-semibold text-[#13293D] mb-1">Password</label>
+            <input id="login-password" type="password" required autocomplete="current-password" placeholder="Minimal 8 karakter"
+              class="w-full rounded-lg border border-[#13293D]/15 bg-[#FAF8F4] px-3.5 py-2.5 text-[14px] focus:outline-none focus:ring-2 focus:ring-[#13293D]/20" />
+          </div>
+
+          <!-- Turnstile Widget (Default: Cloudflare official always-pass test key untuk lokal) -->
+          <div class="pt-1">
+            <div id="turnstile-login" class="cf-turnstile" data-sitekey="1x00000000000000000000AA" data-theme="light"></div>
+            <p class="mt-1 text-[11px] text-[#486075]">Dilindungi Cloudflare Turnstile (ganti <code>data-sitekey</code> di produksi).</p>
+          </div>
+
+          <button type="submit" class="w-full bg-[#13293D] hover:bg-[#1E3A54] text-white font-semibold text-[14px] py-2.5 rounded-lg transition-colors">
+            Masuk ke Dashboard
+          </button>
+        </form>
+
+        <!-- Form Daftar -->
+        <form id="form-register" class="hidden mt-5 space-y-3.5">
+          <div>
+            <label for="reg-nama" class="block text-[12px] font-semibold text-[#13293D] mb-1">Nama Tampilan / Warga</label>
+            <input id="reg-nama" type="text" required minlength="3" maxlength="80" placeholder="Mis. Budi Santoso"
+              class="w-full rounded-lg border border-[#13293D]/15 bg-[#FAF8F4] px-3.5 py-2 text-[14px] focus:outline-none focus:ring-2 focus:ring-[#13293D]/20" />
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label for="reg-email" class="block text-[12px] font-semibold text-[#13293D] mb-1">Email</label>
+              <input id="reg-email" type="email" required placeholder="nama@domain.id"
+                class="w-full rounded-lg border border-[#13293D]/15 bg-[#FAF8F4] px-3.5 py-2 text-[14px] focus:outline-none focus:ring-2 focus:ring-[#13293D]/20" />
+            </div>
+            <div>
+              <label for="reg-wa" class="block text-[12px] font-semibold text-[#13293D] mb-1">No. WhatsApp (opsional)</label>
+              <input id="reg-wa" type="tel" placeholder="0812xxxxxxxx"
+                class="w-full rounded-lg border border-[#13293D]/15 bg-[#FAF8F4] px-3.5 py-2 text-[14px] focus:outline-none focus:ring-2 focus:ring-[#13293D]/20" />
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label for="reg-province" class="block text-[12px] font-semibold text-[#13293D] mb-1">Provinsi</label>
+              <select id="reg-province" class="w-full rounded-lg border border-[#13293D]/15 bg-[#FAF8F4] px-3 py-2 text-[14px]">
+                <option value="31">DKI Jakarta (31)</option>
+                <option value="32">Jawa Barat (32)</option>
+              </select>
+            </div>
+            <div>
+              <label for="reg-password" class="block text-[12px] font-semibold text-[#13293D] mb-1">Password</label>
+              <input id="reg-password" type="password" required minlength="8" placeholder="Min. 8 karakter"
+                class="w-full rounded-lg border border-[#13293D]/15 bg-[#FAF8F4] px-3.5 py-2 text-[14px] focus:outline-none focus:ring-2 focus:ring-[#13293D]/20" />
+            </div>
+          </div>
+          <label class="flex items-start gap-2.5 text-[12px] text-[#486075] pt-1 cursor-pointer">
+            <input id="reg-consent" type="checkbox" required class="mt-0.5 rounded border-[#13293D]/25" />
+            <span>Saya menyetujui penyimpanan identitas dalam bentuk <em>hash</em> satu arah sesuai prinsip keamanan data UU PDP.</span>
+          </label>
+
+          <div class="pt-1">
+            <div id="turnstile-register" class="cf-turnstile" data-sitekey="1x00000000000000000000AA" data-theme="light"></div>
+          </div>
+
+          <button type="submit" class="w-full bg-[#B9382C] hover:bg-[#9F2E23] text-white font-semibold text-[14px] py-2.5 rounded-lg transition-colors">
+            Buat Akun Warga
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- DASHBOARD VIEW -->
+    <section id="view-dashboard" class="hidden space-y-6">
+      <!-- Welcome Banner -->
+      <div class="card rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-[0.12em] text-[#B9382C]">Ruang Kerja Terautentikasi</div>
+          <h1 class="font-display font-extrabold text-2xl text-[#13293D] mt-0.5">
+            Halo, <span id="user-name">Warga</span>
+          </h1>
+          <p class="text-[13px] text-[#486075] mt-1">
+            Level Validasi <strong id="user-level" class="text-[#13293D] tabular-nums">1</strong> ·
+            Reputasi <strong id="user-points" class="text-[#13293D] tabular-nums">0</strong> poin ·
+            Provinsi <strong id="user-province" class="text-[#13293D]">31</strong>
+          </p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-[12px] font-semibold px-3 py-1.5 rounded-full bg-[#1F6E5C]/10 text-[#1F6E5C] border border-[#1F6E5C]/25">
+            Sesi Revocable Aktif
+          </span>
+          <button id="btn-refresh-dash" type="button" class="text-[12px] font-semibold px-3 py-1.5 rounded-lg border border-[#13293D]/15 hover:bg-[#FAF8F4] inline-flex items-center gap-1.5">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            Segarkan
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="flex gap-2 overflow-x-auto pb-1" id="dash-tabs">
+        <button type="button" data-tab="ringkasan" class="dash-tab shrink-0 px-4 py-2 rounded-xl text-[13px] font-semibold bg-[#13293D] text-white">Ringkasan</button>
+        <button type="button" data-tab="klaim-rw" class="dash-tab shrink-0 px-4 py-2 rounded-xl text-[13px] font-medium bg-white border border-[#13293D]/12 text-[#486075]">Klaim RW</button>
+        <button type="button" data-tab="polling" class="dash-tab shrink-0 px-4 py-2 rounded-xl text-[13px] font-medium bg-white border border-[#13293D]/12 text-[#486075]">Polling &amp; Kontribusi</button>
+        <button type="button" data-tab="validasi" class="dash-tab shrink-0 px-4 py-2 rounded-xl text-[13px] font-medium bg-white border border-[#13293D]/12 text-[#486075]">Validasi Level 1–3</button>
+        <button type="button" data-tab="bursa" class="dash-tab shrink-0 px-4 py-2 rounded-xl text-[13px] font-medium bg-white border border-[#13293D]/12 text-[#486075]">Bursa Kebutuhan</button>
+        <button type="button" data-tab="aksi-nusa" class="dash-tab shrink-0 px-4 py-2 rounded-xl text-[13px] font-medium bg-white border border-[#13293D]/12 text-[#486075]">Aksi Nusa</button>
+        <button type="button" data-tab="dompet-agen" id="tab-btn-agen" class="dash-tab hidden shrink-0 px-4 py-2 rounded-xl text-[13px] font-medium bg-[#D49A2A]/15 border border-[#D49A2A]/40 text-[#9A6B12]">Dompet Fee Agen</button>
+      </div>
+
+      <!-- Panel: Ringkasan -->
+      <div id="panel-ringkasan" class="dash-panel space-y-5">
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div class="card rounded-2xl p-5">
+            <div class="text-[12px] font-medium text-[#486075]">Profil Opt-in / Klaim RW</div>
+            <div id="stat-profiles" class="mt-1 font-display font-extrabold text-3xl tabular-nums text-[#13293D]">0</div>
+          </div>
+          <div class="card rounded-2xl p-5">
+            <div class="text-[12px] font-medium text-[#486075]">Kontribusi Terkirim</div>
+            <div id="stat-contribs" class="mt-1 font-display font-extrabold text-3xl tabular-nums text-[#1F6E5C]">0</div>
+          </div>
+          <div class="card rounded-2xl p-5">
+            <div class="text-[12px] font-medium text-[#486075]">Pengajuan Verifikasi Lvl 3</div>
+            <div id="stat-orders" class="mt-1 font-display font-extrabold text-3xl tabular-nums text-[#2B6CB0]">0</div>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-5">
+          <div class="card rounded-2xl p-5">
+            <h2 class="font-display font-bold text-[16px] mb-3">Profil &amp; Klaim RW Saya</h2>
+            <div id="list-my-profiles" class="space-y-2.5 text-[13px] text-[#486075]">Belum ada profil.</div>
+          </div>
+          <div class="card rounded-2xl p-5">
+            <h2 class="font-display font-bold text-[16px] mb-3">Riwayat Kontribusi Terbaru</h2>
+            <div id="list-my-contribs" class="space-y-2.5 text-[13px] text-[#486075]">Belum ada kontribusi.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel: Klaim RW -->
+      <div id="panel-klaim-rw" class="dash-panel hidden">
+        <div class="card rounded-2xl p-6 max-w-2xl">
+          <h2 class="font-display font-bold text-lg text-[#13293D]">Klaim RW &amp; Profil Status Opt-in</h2>
+          <p class="text-[13px] text-[#486075] mt-1">Profil ditampilkan di Direktori Publik tanpa data pribadi sensitif (non-PII).</p>
+
+          <form id="form-claim-rw" class="mt-5 space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[12px] font-semibold mb-1">Provinsi</label>
+                <select id="claim-province" class="w-full rounded-lg border border-[#13293D]/15 bg-[#FAF8F4] px-3 py-2 text-[13px]">
+                  <option value="31">DKI Jakarta (31)</option>
+                  <option value="32">Jawa Barat (32)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[12px] font-semibold mb-1">Wilayah / RW</label>
+                <select id="claim-region" required class="w-full rounded-lg border border-[#13293D]/15 bg-[#FAF8F4] px-3 py-2 text-[13px]"></select>
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[12px] font-semibold mb-1">Kategori Peran</label>
+                <select id="claim-role" class="w-full rounded-lg border border-[#13293D]/15 bg-[#FAF8F4] px-3 py-2 text-[13px]">
+                  <option value="warga">Warga</option>
+                  <option value="umkm">UMKM</option>
+                  <option value="komunitas">Komunitas</option>
+                  <option value="pendidik">Pendidik</option>
+                  <option value="profesional">Profesional</option>
+                  <option value="korporasi">Korporasi</option>
+                  <option value="pejabat_wilayah">Pejabat Wilayah</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[12px] font-semibold mb-1">Nama Usaha / Peran Publik</label>
+                <input id="claim-title" type="text" required minlength="3" maxlength="100" placeholder="Mis. Bank Sampah RW 03"
+                  class="w-full rounded-lg border border-[#13293D]/15 bg-[#FAF8F4] px-3 py-2 text-[13px]" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[12px] font-semibold mb-1">Deskripsi Singkat (Non-PII)</label>
+              <textarea id="claim-desc" rows="3" maxlength="280" placeholder="Ringkasan peran, layanan, atau aktivitas komunitas…"
+                class="w-full rounded-lg border border-[#13293D]/15 bg-[#FAF8F4] px-3 py-2 text-[13px]"></textarea>
+            </div>
+            <button type="submit" class="bg-[#13293D] hover:bg-[#1E3A54] text-white text-[13px] font-semibold px-5 py-2.5 rounded-lg">
+              Simpan Klaim RW
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Panel: Polling & Kontribusi -->
+      <div id="panel-polling" class="dash-panel hidden">
+        <div class="card rounded-2xl p-6 max-w-2xl">
+          <h2 class="font-display font-bold text-lg text-[#13293D]">Kirim Polling, Fasilitas, Edukasi &amp; Agenda</h2>
+          <p class="text-[13px] text-[#486075] mt-1">Setiap kontribusi masuk berstatus <code>pending</code> sebelum mendapat validasi sosial warga.</p>
+
+          <form id="form-contrib" class="mt-5 space-y-4">
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-[12px] font-semibold mb-1">Tipe Konten</label>
+                <select id="ctr-type" class="w-full rounded-lg border border-[#13293D]/15 bg-[#FAF8F4] px-3 py-2 text-[13px]">
+                  <option value="polling">Polling Warga</option>
+                  <option value="fasilitas">Fasilitas Publik</option>
+                  <option value="edukasi">Edukasi Mikro</option>
+                  <option value="agenda">Agenda Gotong Royong</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[12px] font-semibold mb-1">Aspek (1–8)</label>
+                <select id="ctr-aspek" class="w-full rounded-lg border border-[#13293D]/15 bg-[#FAF8F4] px-3 py-2 text-[13px]">
+                  <option value="1">1. Ekonomi &amp; Kerja</option>
+                  <option value="2">2. Pendidikan &amp; Literasi</option>
+                  <option value="3">3. Kesehatan &amp; Vitalitas</option>
+                  <option value="4">4. Sosial &amp; Solidaritas</option>
+                  <option value="5">5. Infrastruktur &amp; Mobilitas</option>
+                  <option value="6">6. Lingkungan &amp; Ruang Hidup</option>
+                  <option value="7">7. Budaya, Waktu &amp; Gaya Hidup</option>
+                  <option value="8">8. Legalitas &amp; Kepatuhan</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[12px] font-semibold mb-1">Wilayah</label>
+                <select id="ctr-region" required class="w-full rounded-lg border border-[#13293D]/15 bg-[#FAF8F4] px-3 py-2 text-[13px]"></select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[12px] font-semibold mb-1">Judul Kontribusi</label>
+              <input id="ctr-title" type="text" required minlength="5" maxlength="140" placeholder="Mis. Polling Jadwal Kerja Bakti Pekan Ini"
+                class="w-full rounded-lg border border-[#13293D]/15 bg-[#FAF8F4] px-3 py-2 text-[13px]" />
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[12px] font-semibold mb-1">Skor / Skala Polling (1–5)</label>
+                <input id="ctr-scale" type="number" min="1" max="5" value="4"
+                  class="w-full rounded-lg border border-[#13293D]/15 bg-[#FAF8F4] px-3 py-2 text-[13px]" />
+              </div>
+              <div>
+                <label class="block text-[12px] font-semibold mb-1">Catatan Singkat</label>
+                <input id="ctr-note" type="text" maxlength="140" placeholder="Keterangan ringkas"
+                  class="w-full rounded-lg border border-[#13293D]/15 bg-[#FAF8F4] px-3 py-2 text-[13px]" />
+              </div>
+            </div>
+            <button type="submit" class="bg-[#1F6E5C] hover:bg-[#195A4B] text-white text-[13px] font-semibold px-5 py-2.5 rounded-lg">
+              Kirim Kontribusi
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Panel: Validasi Level 1-3 -->
+      <div id="panel-validasi" class="dash-panel hidden grid lg:grid-cols-2 gap-5">
+        <div class="card rounded-2xl p-6">
+          <h2 class="font-display font-bold text-lg text-[#13293D]">Dukungan &amp; Sanggahan (Challenge 7 Hari)</h2>
+          <p class="text-[13px] text-[#486075] mt-1">Validasi demokrasi antar-warga berbasis bobot level validasi.</p>
+
+          <form id="form-endorse" class="mt-5 space-y-4">
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[12px] font-semibold mb-1">Tipe Validasi</label>
+                <select id="end-vote" class="w-full rounded-lg border border-[#13293D]/15 bg-[#FAF8F4] px-3 py-2 text-[13px]">
+                  <option value="dukungan">Dukungan</option>
+                  <option value="sanggahan">Sanggahan (7 Hari)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[12px] font-semibold mb-1">Tipe Target</label>
+                <select id="end-target-type" class="w-full rounded-lg border border-[#13293D]/15 bg-[#FAF8F4] px-3 py-2 text-[13px]">
+                  <option value="profile">Profil Direktori</option>
+                  <option value="contribution">Kontribusi</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[12px] font-semibold mb-1">ID Target</label>
+                <input id="end-target-id" type="text" required placeholder="Mis. prf-001"
+                  class="w-full rounded-lg border border-[#13293D]/15 bg-[#FAF8F4] px-3 py-2 text-[13px]" />
+              </div>
+              <div>
+                <label class="block text-[12px] font-semibold mb-1">Wilayah</label>
+                <select id="end-region" required class="w-full rounded-lg border border-[#13293D]/15 bg-[#FAF8F4] px-3 py-2 text-[13px]"></select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[12px] font-semibold mb-1">Catatan Publik</label>
+              <input id="end-note" type="text" maxlength="200" placeholder="Mis. Lokasi dan aktivitas terkonfirmasi."
+                class="w-full rounded-lg border border-[#13293D]/15 bg-[#FAF8F4] px-3 py-2 text-[13px]" />
+            </div>
+            <button type="submit" class="bg-[#2B6CB0] hover:bg-[#235891] text-white text-[13px] font-semibold px-5 py-2.5 rounded-lg">
+              Kirim Validasi Sosial
+            </button>
+          </form>
+        </div>
+
+        <div class="card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <h2 class="font-display font-bold text-lg text-[#13293D]">Pengajuan Verifikasi Resmi Level 3</h2>
+            <p class="text-[13px] text-[#486075] mt-1">
+              Naikkan lencana profil ke <strong>Level 3</strong> melalui peninjauan dokumen resmi pada database internal (<code>PRIVATE_DB.verifications_orders</code>).
+            </p>
+            <div id="list-my-orders" class="mt-4 space-y-2 text-[13px] text-[#486075]">Belum ada pengajuan.</div>
+          </div>
+
+          <form id="form-verify-lvl3" class="mt-5 pt-4 border-t border-[#13293D]/10 space-y-3">
+            <div>
+              <label class="block text-[12px] font-semibold mb-1">ID Profil Opt-in (opsional)</label>
+              <input id="ver-profile-id" type="text" placeholder="Mis. prf-001"
+                class="w-full rounded-lg border border-[#13293D]/15 bg-[#FAF8F4] px-3 py-2 text-[13px]" />
+            </div>
+            <button type="submit" class="bg-[#13293D] hover:bg-[#1E3A54] text-white text-[13px] font-semibold px-5 py-2.5 rounded-lg">
+              Ajukan Verifikasi Level 3
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Panel: Bursa Kebutuhan -->
+      <div id="panel-bursa" class="dash-panel hidden grid lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 card rounded-2xl p-6">
+          <h2 class="font-display font-bold text-lg text-[#13293D]">Kirim Bursa Kebutuhan</h2>
+          <form id="form-bursa" class="mt-4 space-y-3.5">
+            <div>
+              <label class="block text-[12px] font-semibold mb-1">Wilayah</label>
+              <select id="bursa-region" required class="w-full rounded-lg border border-[#13293D]/15 bg-[#FAF8F4] px-3 py-2 text-[13px]"></select>
+            </div>
+            <div>
+              <label class="block text-[12px] font-semibold mb-1">Judul Kebutuhan</label>
+              <input id="bursa-title" type="text" required minlength="5" maxlength="140" placeholder="Mis. Butuh Mitra Logistik Hasil Kebun"
+                class="w-full rounded-lg border border-[#13293D]/15 bg-[#FAF8F4] px-3 py-2 text-[13px]" />
+            </div>
+            <div>
+              <label class="block text-[12px] font-semibold mb-1">Jenis Layanan</label>
+              <select id="bursa-jenis" class="w-full rounded-lg border border-[#13293D]/15 bg-[#FAF8F4] px-3 py-2 text-[13px]">
+                <option value="logistik">Logistik &amp; Armada</option>
+                <option value="legalitas">Legalitas &amp; Perizinan</option>
+                <option value="desain_printing">Desain &amp; Percetakan</option>
+                <option value="it">IT &amp; Digitalisasi</option>
+              </select>
+            </div>
+            <button type="submit" class="w-full bg-[#C05621] hover:bg-[#A0471A] text-white text-[13px] font-semibold py-2.5 rounded-lg">
+              Publikasikan Kebutuhan
+            </button>
+          </form>
+        </div>
+        <div class="lg:col-span-7 card rounded-2xl p-6">
+          <h2 class="font-display font-bold text-lg text-[#13293D] mb-4">Daftar Kebutuhan Aktif</h2>
+          <div id="dash-market-listings" class="space-y-3 text-[13px] text-[#486075]">Memuat…</div>
+        </div>
+      </div>
+
+      <!-- Panel: Aksi Nusa -->
+      <div id="panel-aksi-nusa" class="dash-panel hidden">
+        <div class="card rounded-2xl p-6">
+          <h2 class="font-display font-bold text-lg text-[#13293D]">Misi Kolaboratif Aksi Nusa</h2>
+          <p class="text-[13px] text-[#486075] mt-1">Capaian misi ditampilkan dalam persentase untuk menjaga transparansi tanpa membuka data internal.</p>
+          <div id="dash-missions" class="mt-5 grid md:grid-cols-2 gap-4">Memuat…</div>
+        </div>
+      </div>
+
+      <!-- Panel: Dompet Fee Agen (Hanya agen & admin) -->
+      <div id="panel-dompet-agen" class="dash-panel hidden space-y-5">
+        <div class="grid sm:grid-cols-3 gap-4" id="wallet-summary-cards"></div>
+        <div class="card rounded-2xl p-6 overflow-x-auto">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-display font-bold text-lg text-[#13293D]">Riwayat Fee &amp; Pencairan Agen</h2>
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#D49A2A]/15 text-[#9A6B12]">RBAC: Agen / Admin</span>
+          </div>
+          <table class="w-full text-left text-[13px] min-w-[600px]">
+            <thead class="border-b border-[#13293D]/10 text-[#486075] text-[11px] uppercase tracking-wider">
+              <tr>
+                <th class="py-2.5 pr-4">Referensi</th>
+                <th class="py-2.5 pr-4">Jenis Fee</th>
+                <th class="py-2.5 pr-4">Wilayah</th>
+                <th class="py-2.5 pr-4">Pengali</th>
+                <th class="py-2.5 pr-4">Nominal</th>
+                <th class="py-2.5">Status</th>
+              </tr>
+            </thead>
+            <tbody id="wallet-table-body" class="divide-y divide-[#13293D]/8"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const state = {
+        user: null,
+        regions: [],
+      };
+
+      function esc(v) {
+        return String(v ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function showToast(msg, isError = false) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.className = isError
+          ? "fixed bottom-5 right-5 z-50 max-w-sm rounded-xl px-4 py-3 text-[13px] font-medium shadow-lg border bg-[#FDF2F0] border-[#B9382C]/30 text-[#9F2E23]"
+          : "fixed bottom-5 right-5 z-50 max-w-sm rounded-xl px-4 py-3 text-[13px] font-medium shadow-lg border bg-[#13293D] border-[#13293D] text-white";
+        el.classList.remove("hidden");
+        setTimeout(() => el.classList.add("hidden"), 3800);
+      }
+
+      function formatIdr(n) {
+        return "Rp " + Number(n || 0).toLocaleString("id-ID");
+      }
+
+      function getTurnstileToken(formEl) {
+        const field = formEl.querySelector('input[name="cf-turnstile-response"]');
+        return field ? field.value : "";
+      }
+
+      async function api(path, options = {}) {
+        const res = await fetch(path, {
+          credentials: "same-origin",
+          headers: { "content-type": "application/json", accept: "application/json", ...(options.headers || {}) },
+          ...options,
+        });
+        const data = await res.json().catch(() => ({ ok: false, error: "invalid_response" }));
+        return { status: res.status, data };
+      }
+
+      async function loadRegionsForProvince(code) {
+        const selects = ["claim-region", "ctr-region", "end-region", "bursa-region"];
+        const codes = code ? [code, code === "31" ? "32" : "31"] : ["31", "32"];
+        const list = [];
+        for (const c of codes) {
+          try {
+            const res = await fetch(`/data/regions/${c}.json`);
+            if (!res.ok) continue;
+            const json = await res.json();
+            if (Array.isArray(json.regions)) {
+              for (const r of json.regions) {
+                list.push({ ...r, province_code: c });
+              }
+            }
+          } catch {
+            // abaikan
+          }
+        }
+        state.regions = list;
+        for (const id of selects) {
+          const el = document.getElementById(id);
+          if (!el) continue;
+          el.innerHTML = list
+            .map((r) => `<option value="${esc(r.id)}">[${esc(String(r.level || "").toUpperCase())}] ${esc(r.nama)} (${esc(r.province_code)})</option>`)
+            .join("");
+        }
+      }
+
+      function switchAuthTab(mode) {
+        const isLogin = mode === "login";
+        document.getElementById("form-login").classList.toggle("hidden", !isLogin);
+        document.getElementById("form-register").classList.toggle("hidden", isLogin);
+        document.getElementById("auth-heading").textContent = isLogin ? "Masuk ke NusaRaya" : "Daftar Akun Warga";
+        document.getElementById("tab-login").className = isLogin
+          ? "flex-1 py-2 rounded-lg text-[13px] font-semibold bg-white text-[#13293D] shadow-sm transition-all"
+          : "flex-1 py-2 rounded-lg text-[13px] font-medium text-[#486075] hover:text-[#13293D] transition-all";
+        document.getElementById("tab-register").className = !isLogin
+          ? "flex-1 py-2 rounded-lg text-[13px] font-semibold bg-white text-[#13293D] shadow-sm transition-all"
+          : "flex-1 py-2 rounded-lg text-[13px] font-medium text-[#486075] hover:text-[#13293D] transition-all";
+        document.getElementById("auth-error").classList.add("hidden");
+      }
+
+      function switchDashTab(tab) {
+        document.querySelectorAll(".dash-panel").forEach((p) => p.classList.add("hidden"));
+        const target = document.getElementById(`panel-${tab}`);
+        if (target) target.classList.remove("hidden");
+
+        document.querySelectorAll(".dash-tab").forEach((btn) => {
+          const active = btn.dataset.tab === tab;
+          if (btn.id === "tab-btn-agen") {
+            btn.className = active
+              ? "dash-tab shrink-0 px-4 py-2 rounded-xl text-[13px] font-semibold bg-[#D49A2A] text-white"
+              : "dash-tab shrink-0 px-4 py-2 rounded-xl text-[13px] font-medium bg-[#D49A2A]/15 border border-[#D49A2A]/40 text-[#9A6B12]";
+          } else {
+            btn.className = active
+              ? "dash-tab shrink-0 px-4 py-2 rounded-xl text-[13px] font-semibold bg-[#13293D] text-white"
+              : "dash-tab shrink-0 px-4 py-2 rounded-xl text-[13px] font-medium bg-white border border-[#13293D]/12 text-[#486075]";
+          }
+        });
+      }
+
+      async function loadMarketData() {
+        const prov = state.user?.provinceCode || "31";
+        const { data } = await api(`/api/public/market?province_code=${encodeURIComponent(prov)}`);
+        const listingsEl = document.getElementById("dash-market-listings");
+        const missionsEl = document.getElementById("dash-missions");
+
+        if (!data.ok) {
+          listingsEl.innerHTML = "Gagal memuat bursa kebutuhan.";
+          missionsEl.innerHTML = "Gagal memuat misi Aksi Nusa.";
+          return;
+        }
+
+        const listings = data.bursa_kebutuhan || [];
+        listingsEl.innerHTML = listings.length
+          ? listings
+              .map(
+                (c) => `
+                  <div class="p-3.5 rounded-xl bg-[#FAF8F4] border border-[#13293D]/10">
+                    <div class="text-[11px] font-semibold uppercase text-[#C05621]">${esc(c.tipe_konten)} · ${esc(c.region_nama)}</div>
+                    <div class="font-semibold text-[#13293D] mt-0.5">${esc(c.judul)}</div>
+                    <div class="text-[11px] text-[#486075] mt-1">Status validasi: ${esc(c.status_validasi)}</div>
+                  </div>`
+              )
+              .join("")
+          : "Belum ada bursa kebutuhan aktif.";
+
+        const missions = data.aksi_nusa_misi || [];
+        missionsEl.innerHTML = missions.length
+          ? missions
+              .map((m) => {
+                const pct = Math.max(0, Math.min(100, Number(m.progres_persen || 0)));
+                return `
+                  <div class="p-4 rounded-xl bg-[#FAF8F4] border border-[#13293D]/10">
+                    <div class="text-[11px] font-semibold text-[#B9382C]">${esc(m.region_nama)} · ${esc(m.status)}</div>
+                    <div class="font-display font-bold text-[15px] text-[#13293D] mt-1">${esc(m.judul_misi)}</div>
+                    <p class="text-[12px] text-[#486075] mt-1">${esc(m.ringkasan_publik || "")}</p>
+                    <div class="mt-3 flex justify-between text-[12px] font-semibold">
+                      <span class="text-[#486075]">Capaian</span>
+                      <span class="text-[#1F6E5C] tabular-nums">${pct.toFixed(0)}%</span>
+                    </div>
+                    <div class="mt-1 h-2 rounded-full bg-[#13293D]/10 overflow-hidden">
+                      <div class="h-full bg-[#1F6E5C]" style="width:${pct}%"></div>
+                    </div>
+                    <div class="mt-2 text-[11px] text-[#486075]">${esc(m.sponsor_count || 0)} pendukung aktif</div>
+                  </div>`;
+              })
+              .join("")
+          : "Belum ada misi Aksi Nusa aktif.";
+      }
+
+      async function loadAgentWallet() {
+        if (!state.user || !["agen", "admin"].includes(state.user.role)) return;
+        const { data } = await api("/api/dashboard/agent-wallet");
+        if (!data.ok) return;
+
+        const sumCards = document.getElementById("wallet-summary-cards");
+        const summary = data.summary || [];
+        sumCards.innerHTML = summary.length
+          ? summary
+              .map(
+                (s) => `
+                  <div class="card rounded-2xl p-5">
+                    <div class="text-[11px] font-semibold uppercase tracking-wider text-[#486075]">${esc(String(s.status).replace(/_/g, " "))}</div>
+                    <div class="mt-1 font-display font-extrabold text-2xl tabular-nums text-[#13293D]">${formatIdr(s.total_nominal)}</div>
+                    <div class="text-[11px] text-[#486075] mt-0.5 tabular-nums">${esc(s.count)} entri</div>
+                  </div>`
+              )
+              .join("")
+          : '<div class="card rounded-2xl p-5 text-[13px] text-[#486075]">Belum ada transaksi fee agen.</div>';
+
+        const tbody = document.getElementById("wallet-table-body");
+        const entries = data.entries || [];
+        tbody.innerHTML = entries.length
+          ? entries
+              .map(
+                (e) => `
+                  <tr>
+                    <td class="py-2.5 pr-4 font-mono text-[12px]">${esc(e.reference_code)}</td>
+                    <td class="py-2.5 pr-4 capitalize">${esc(String(e.jenis_fee).replace(/_/g, " "))}</td>
+                    <td class="py-2.5 pr-4">${esc(e.region_id || e.province_code || "–")}</td>
+                    <td class="py-2.5 pr-4 tabular-nums">${esc(e.multiplier)}x</td>
+                    <td class="py-2.5 pr-4 font-semibold tabular-nums">${formatIdr(e.nominal)}</td>
+                    <td class="py-2.5"><span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#FAF8F4] border border-[#13293D]/15">${esc(e.status)}</span></td>
+                  </tr>`
+              )
+              .join("")
+          : '<tr><td colspan="6" class="py-4 text-center text-[#486075]">Belum ada entri payout.</td></tr>';
+      }
+
+      async function loadOverview() {
+        const { data } = await api("/api/dashboard/overview");
+        if (!data.ok) return;
+
+        const profiles = data.profiles || [];
+        const contribs = data.contributions || [];
+        const orders = data.verifications_orders || [];
+
+        document.getElementById("stat-profiles").textContent = profiles.length;
+        document.getElementById("stat-contribs").textContent = contribs.length;
+        document.getElementById("stat-orders").textContent = orders.length;
+
+        document.getElementById("list-my-profiles").innerHTML = profiles.length
+          ? profiles
+              .map(
+                (p) => `
+                  <div class="p-3 rounded-xl bg-[#FAF8F4] border border-[#13293D]/10 flex justify-between gap-3">
+                    <div>
+                      <div class="font-semibold text-[#13293D]">${esc(p.nama_usaha_atau_profesi)}</div>
+                      <div class="text-[11px] text-[#486075]">${esc(p.kategori_peran)} · ${esc(p.region_id)}</div>
+                    </div>
+                    <span class="shrink-0 self-start text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#1F6E5C]/10 text-[#1F6E5C]">Lvl ${esc(p.level_validasi)}</span>
+                  </div>`
+              )
+              .join("")
+          : "Belum ada klaim RW / profil opt-in.";
+
+        document.getElementById("list-my-contribs").innerHTML = contribs.length
+          ? contribs
+              .map(
+                (c) => `
+                  <div class="p-3 rounded-xl bg-[#FAF8F4] border border-[#13293D]/10 flex justify-between gap-3">
+                    <div>
+                      <div class="font-semibold text-[#13293D]">${esc(c.judul)}</div>
+                      <div class="text-[11px] text-[#486075]">${esc(c.tipe_konten)} · Aspek ${esc(c.aspek_id)}</div>
+                    </div>
+                    <span class="shrink-0 self-start text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white border border-[#13293D]/15">${esc(c.status_validasi)}</span>
+                  </div>`
+              )
+              .join("")
+          : "Belum ada kontribusi yang dikirim.";
+
+        document.getElementById("list-my-orders").innerHTML = orders.length
+          ? orders
+              .map(
+                (o) => `
+                  <div class="p-2.5 rounded-lg bg-[#FAF8F4] border border-[#13293D]/10 flex justify-between text-[12px]">
+                    <span class="font-mono font-semibold text-[#13293D]">${esc(o.reference_code)}</span>
+                    <span>${esc(o.status_verifikasi)} · ${esc(o.status_pembayaran)}</span>
+                  </div>`
+              )
+              .join("")
+          : "Belum ada pengajuan verifikasi Level 3.";
+      }
+
+      async function enterDashboard(user) {
+        state.user = user;
+        document.getElementById("view-loading").classList.add("hidden");
+        document.getElementById("view-auth").classList.add("hidden");
+        document.getElementById("view-dashboard").classList.remove("hidden");
+
+        const headerActions = document.getElementById("header-user-actions");
+        headerActions.classList.remove("hidden");
+        headerActions.classList.add("flex");
+
+        document.getElementById("badge-role").textContent = user.role;
+        document.getElementById("user-name").textContent = user.nama;
+        document.getElementById("user-level").textContent = user.levelValidasi || 1;
+        document.getElementById("user-points").textContent = user.reputasiPoin || 0;
+        document.getElementById("user-province").textContent = user.provinceCode || "31";
+
+        const isAgentOrAdmin = ["agen", "admin"].includes(user.role);
+        document.getElementById("tab-btn-agen").classList.toggle("hidden", !isAgentOrAdmin);
+
+        await loadRegionsForProvince(user.provinceCode || "31");
+        await Promise.all([loadOverview(), loadMarketData(), isAgentOrAdmin ? loadAgentWallet() : Promise.resolve()]);
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function showAuthView() {
+        state.user = null;
+        document.getElementById("view-loading").classList.add("hidden");
+        document.getElementById("view-dashboard").classList.add("hidden");
+        document.getElementById("view-auth").classList.remove("hidden");
+        document.getElementById("header-user-actions").classList.add("hidden");
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      // Bind Tabs
+      document.getElementById("tab-login").addEventListener("click", () => switchAuthTab("login"));
+      document.getElementById("tab-register").addEventListener("click", () => switchAuthTab("register"));
+      document.getElementById("dash-tabs").addEventListener("click", (e) => {
+        const btn = e.target.closest(".dash-tab");
+        if (btn && btn.dataset.tab) switchDashTab(btn.dataset.tab);
+      });
+
+      // Login Submit
+      document.getElementById("form-login").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById("auth-error");
+        errEl.classList.add("hidden");
+        const token = getTurnstileToken(e.target);
+        const { data } = await api("/api/auth/login", {
+          method: "POST",
+          body: JSON.stringify({
+            email: document.getElementById("login-email").value.trim(),
+            password: document.getElementById("login-password").value,
+            turnstileToken: token,
+          }),
+        });
+        if (!data.ok) {
+          errEl.textContent = data.message || data.error || "Gagal masuk.";
+          errEl.classList.remove("hidden");
+          if (window.turnstile) window.turnstile.reset();
+          return;
+        }
+        showToast("Berhasil masuk.");
+        await enterDashboard(data.user);
+      });
+
+      // Register Submit
+      document.getElementById("form-register").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById("auth-error");
+        errEl.classList.add("hidden");
+        const token = getTurnstileToken(e.target);
+        const { data } = await api("/api/auth/register", {
+          method: "POST",
+          body: JSON.stringify({
+            nama: document.getElementById("reg-nama").value.trim(),
+            email: document.getElementById("reg-email").value.trim(),
+            wa: document.getElementById("reg-wa").value.trim() || null,
+            province_code: document.getElementById("reg-province").value,
+            password: document.getElementById("reg-password").value,
+            consent_uu_pdp: document.getElementById("reg-consent").checked,
+            turnstileToken: token,
+          }),
+        });
+        if (!data.ok) {
+          errEl.textContent = data.message || data.error || "Gagal mendaftar.";
+          errEl.classList.remove("hidden");
+          if (window.turnstile) window.turnstile.reset();
+          return;
+        }
+        showToast("Akun berhasil dibuat!");
+        await enterDashboard(data.user);
+      });
+
+      // Logout
+      document.getElementById("btn-logout").addEventListener("click", async () => {
+        await api("/api/auth/logout", { method: "POST" });
+        showToast("Anda telah keluar.");
+        showAuthView();
+      });
+
+      document.getElementById("btn-refresh-dash").addEventListener("click", async () => {
+        await Promise.all([loadOverview(), loadMarketData(), loadAgentWallet()]);
+        showToast("Data dashboard diperbarui.");
+      });
+
+      // Klaim RW
+      document.getElementById("form-claim-rw").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const { data } = await api("/api/dashboard/claim-rw", {
+          method: "POST",
+          body: JSON.stringify({
+            province_code: document.getElementById("claim-province").value,
+            region_id: document.getElementById("claim-region").value,
+            kategori_peran: document.getElementById("claim-role").value,
+            nama_usaha_atau_profesi: document.getElementById("claim-title").value.trim(),
+            deskripsi_singkat: document.getElementById("claim-desc").value.trim(),
+          }),
+        });
+        if (!data.ok) return showToast(data.message || data.error, true);
+        e.target.reset();
+        showToast(data.message);
+        await loadOverview();
+      });
+
+      // Polling & Kontribusi
+      document.getElementById("form-contrib").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const { data } = await api("/api/dashboard/contributions", {
+          method: "POST",
+          body: JSON.stringify({
+            tipe_konten: document.getElementById("ctr-type").value,
+            aspek_id: Number(document.getElementById("ctr-aspek").value),
+            region_id: document.getElementById("ctr-region").value,
+            judul: document.getElementById("ctr-title").value.trim(),
+            payload: {
+              skala: Number(document.getElementById("ctr-scale").value || 4),
+              catatan: document.getElementById("ctr-note").value.trim(),
+            },
+          }),
+        });
+        if (!data.ok) return showToast(data.message || data.error, true);
+        e.target.reset();
+        showToast(data.message);
+        await loadOverview();
+      });
+
+      // Dukungan / Sanggahan
+      document.getElementById("form-endorse").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const { data } = await api("/api/dashboard/endorsements", {
+          method: "POST",
+          body: JSON.stringify({
+            tipe: document.getElementById("end-vote").value,
+            target_type: document.getElementById("end-target-type").value,
+            target_id: document.getElementById("end-target-id").value.trim(),
+            region_id: document.getElementById("end-region").value,
+            catatan_publik: document.getElementById("end-note").value.trim(),
+          }),
+        });
+        if (!data.ok) return showToast(data.message || data.error, true);
+        e.target.reset();
+        showToast(data.message);
+      });
+
+      // Pengajuan Verifikasi Level 3
+      document.getElementById("form-verify-lvl3").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const { data } = await api("/api/dashboard/verifications", {
+          method: "POST",
+          body: JSON.stringify({
+            profile_id: document.getElementById("ver-profile-id").value.trim() || null,
+          }),
+        });
+        if (!data.ok) return showToast(data.message || data.error, true);
+        e.target.reset();
+        showToast(data.message);
+        await loadOverview();
+      });
+
+      // Bursa Kebutuhan
+      document.getElementById("form-bursa").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const { data } = await api("/api/dashboard/contributions", {
+          method: "POST",
+          body: JSON.stringify({
+            tipe_konten: "bursa_kebutuhan",
+            aspek_id: 1,
+            region_id: document.getElementById("bursa-region").value,
+            judul: document.getElementById("bursa-title").value.trim(),
+            payload: { jenis: document.getElementById("bursa-jenis").value },
+          }),
+        });
+        if (!data.ok) return showToast(data.message || data.error, true);
+        e.target.reset();
+        showToast("Kebutuhan berhasil dipublikasikan.");
+        await Promise.all([loadOverview(), loadMarketData()]);
+      });
+
+      // Init: Cek sesi aktif
+      (async () => {
+        const { data } = await api("/api/auth/me");
+        if (data.ok && data.user) {
+          await enterDashboard(data.user);
+        } else {
+          showAuthView();
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>

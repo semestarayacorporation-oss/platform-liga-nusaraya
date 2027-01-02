@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NusaRaya — Dari RW untuk Indonesia</title>
+  <meta
+    name="description"
+    content="Platform Liga Kemasyarakatan, Statistik Keanekaragaman Wilayah, Direktori Status & Peran, dan Media-Market Hiper-Lokal Nasional."
+  />
+
+  <!-- Fonts: Plus Jakarta Sans (Display/Angka) + Inter (UI/Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: "#FAF8F4",
+            surface: "#FFFFFF",
+            navy: {
+              DEFAULT: "#13293D",
+              soft: "#1E3A54",
+              muted: "#486075",
+            },
+            brick: {
+              DEFAULT: "#B9382C",
+              hover: "#9F2E23",
+              soft: "#FDF2F0",
+            },
+            status: {
+              tertinggi: "#1F6E5C",
+              mengejar: "#D49A2A",
+              aksi: "#2B6CB0",
+              terendah: "#C05621",
+            },
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
+            sans: ["Inter", "system-ui", "sans-serif"],
+          },
+          boxShadow: {
+            card: "0 1px 2px rgba(19, 41, 61, 0.04), 0 8px 24px -12px rgba(19, 41, 61, 0.08)",
+            lift: "0 2px 4px rgba(19, 41, 61, 0.06), 0 16px 32px -16px rgba(19, 41, 61, 0.14)",
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <style>
+    body {
+      background-color: #FAF8F4;
+      color: #13293D;
+      font-family: "Inter", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-display {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .paper-grid {
+      background-image:
+        radial-gradient(rgba(19, 41, 61, 0.055) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .card-surface {
+      background-color: #FFFFFF;
+      border: 1px solid rgba(19, 41, 61, 0.09);
+      box-shadow: 0 1px 2px rgba(19, 41, 61, 0.04), 0 8px 24px -12px rgba(19, 41, 61, 0.08);
+    }
+    .card-surface:hover {
+      border-color: rgba(19, 41, 61, 0.18);
+      box-shadow: 0 2px 4px rgba(19, 41, 61, 0.06), 0 16px 32px -16px rgba(19, 41, 61, 0.14);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Accent Stripe -->
+  <div class="h-1 w-full bg-gradient-to-r from-[#13293D] via-[#B9382C] to-[#1F6E5C]"></div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-[#FAF8F4]/95 backdrop-blur border-b border-[#13293D]/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Monogram + Name -->
+      <a href="#" class="flex items-center gap-3 shrink-0 group">
+        <div class="w-10 h-10 rounded-xl bg-[#13293D] flex items-center justify-center shadow-sm group-hover:bg-[#1E3A54] transition-colors">
+          <!-- Monogram SVG NusaRaya -->
+          <svg viewBox="0 0 36 36" class="w-6 h-6" fill="none" aria-label="Logo NusaRaya">
+            <path d="M8 27V9L20 27V9" stroke="#FAF8F4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M22 27V17.5C22 14.5 24 12.5 26.8 12.5H28" stroke="#FAF8F4" stroke-width="3" stroke-linecap="round" />
+            <circle cx="27.5" cy="9" r="3" fill="#B9382C" />
+            <path d="M7 30.5H29" stroke="#D49A2A" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-display font-extrabold text-[17px] tracking-tight text-[#13293D]">
+            Nusa<span class="text-[#B9382C]">Raya</span>
+          </div>
+          <div class="hidden sm:block text-[11px] font-medium text-[#486075] tracking-wide">
+            nusaraya.id · Liga Kemasyarakatan
+          </div>
+        </div>
+      </a>
+
+      <!-- Quick Layer Links (Desktop) -->
+      <nav class="hidden xl:flex items-center gap-6 text-[13px] font-medium text-[#486075]">
+        <a href="#lapisan-statistik" class="hover:text-[#13293D] transition-colors">1. Statistik</a>
+        <a href="#lapisan-direktori" class="hover:text-[#13293D] transition-colors">2. Direktori</a>
+        <a href="#lapisan-info" class="hover:text-[#13293D] transition-colors">3. Media Info</a>
+        <a href="#lapisan-market" class="hover:text-[#13293D] transition-colors">4. Market &amp; Misi</a>
+      </nav>
+
+      <!-- Province & CTA -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="relative hidden sm:block">
+          <label for="province-select" class="sr-only">Pilih Provinsi</label>
+          <select
+            id="province-select"
+            class="appearance-none bg-white border border-[#13293D]/15 rounded-lg pl-3 pr-8 py-2 text-[13px] font-medium text-[#13293D] focus:outline-none focus:ring-2 focus:ring-[#13293D]/20 cursor-pointer"
+          >
+            <option value="31">DKI Jakarta (31)</option>
+            <option value="32">Jawa Barat (32)</option>
+            <option value="">Seluruh Nasional</option>
+          </select>
+          <i data-lucide="chevron-down" class="w-4 h-4 text-[#486075] pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2"></i>
+        </div>
+
+        <button
+          type="button"
+          data-open-auth
+          class="inline-flex items-center gap-2 bg-[#13293D] hover:bg-[#1E3A54] text-white text-[13px] font-semibold px-3.5 sm:px-4 py-2 rounded-lg transition-colors shadow-sm whitespace-nowrap"
+        >
+          <i data-lucide="user-plus" class="w-4 h-4"></i>
+          <span>Masuk / Daftar</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Offline / Preview Banner (hanya tampil jika API lokal tidak terjangkau) -->
+  <div id="api-banner" class="hidden bg-[#FDF2F0] border-b border-[#B9382C]/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-2.5 text-[13px] text-[#9F2E23]">
+      <i data-lucide="wifi-off" class="w-4 h-4 shrink-0"></i>
+      <span id="api-banner-text">
+        Koneksi ke API publik lokal belum tersedia. Jalankan <code>npx wrangler dev --local</code> untuk memuat data live dari D1.
+      </span>
+    </div>
+  </div>
+
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section class="paper-grid border-b border-[#13293D]/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <!-- Left Copy -->
+          <div class="lg:col-span-7">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#13293D]/10 text-[12px] font-medium text-[#13293D] mb-4">
+              <span class="w-2 h-2 rounded-full bg-[#1F6E5C]"></span>
+              <span id="hero-scope-label">Terbuka Awal · Provinsi DKI Jakarta</span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] leading-[1.15] tracking-tight text-[#13293D]">
+              Dari RW untuk Indonesia —
+              <span class="text-[#B9382C]">Terdata, Diakui,</span>
+              Saling Mengangkat.
+            </h1>
+
+            <p class="mt-4 text-[15px] sm:text-base text-[#486075] max-w-2xl leading-relaxed">
+              Pantau Rapor Wilayah berbasis 8 aspek kehidupan, temukan profil warga dan pelaku lokal tervalidasi, akses edukasi mikro, serta ikuti kolaborasi kebutuhan antar-wilayah secara transparan dan patuh UU PDP.
+            </p>
+
+            <!-- Province + Static Region Dropdown Bar -->
+            <div class="mt-6 p-3 bg-white border border-[#13293D]/10 rounded-xl shadow-card flex flex-col sm:flex-row gap-3">
+              <div class="flex-1 sm:hidden">
+                <label for="province-select-mobile" class="block text-[11px] font-semibold uppercase tracking-wider text-[#486075] mb-1">Provinsi</label>
+                <select
+                  id="province-select-mobile"
+                  class="w-full bg-[#FAF8F4] border border-[#13293D]/15 rounded-lg px-3 py-2 text-[13px] font-medium text-[#13293D]"
+                >
+                  <option value="31">DKI Jakarta (31)</option>
+                  <option value="32">Jawa Barat (32)</option>
+                  <option value="">Seluruh Nasional</option>
+                </select>
+              </div>
+
+              <div class="flex-1">
+                <label for="region-filter" class="block text-[11px] font-semibold uppercase tracking-wider text-[#486075] mb-1">
+                  Saring Wilayah <span class="font-normal normal-case">(JSON statis · 0 read D1)</span>
+                </label>
+                <select
+                  id="region-filter"
+                  class="w-full bg-[#FAF8F4] border border-[#13293D]/15 rounded-lg px-3 py-2 text-[13px] font-medium text-[#13293D] focus:outline-none focus:ring-2 focus:ring-[#13293D]/20"
+                >
+                  <option value="">Semua Wilayah di Provinsi Aktif</option>
+                </select>
+              </div>
+
+              <div class="flex items-end gap-2">
+                <button
+                  type="button"
+                  id="refresh-btn"
+                  class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#13293D]/15 hover:bg-[#FAF8F4] text-[13px] font-medium text-[#13293D] transition-colors"
+                  title="Muat ulang data publik"
+                >
+                  <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                  <span class="sm:hidden">Muat Ulang</span>
+                </button>
+                <button
+                  type="button"
+                  data-open-auth
+                  class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-[#B9382C] hover:bg-[#9F2E23] text-white text-[13px] font-semibold px-4 py-2 rounded-lg transition-colors whitespace-nowrap"
+                >
+                  <i data-lucide="sparkles" class="w-4 h-4"></i>
+                  <span>Ikut Berperan</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Anchor Chips -->
+            <div class="mt-5 flex flex-wrap gap-2">
+              <a href="#lapisan-statistik" class="text-[12px] font-medium px-3 py-1.5 rounded-full bg-white border border-[#13293D]/10 text-[#13293D] hover:border-[#13293D]/30 transition-colors">1. Peta Statistik</a>
+              <a href="#lapisan-direktori" class="text-[12px] font-medium px-3 py-1.5 rounded-full bg-white border border-[#13293D]/10 text-[#13293D] hover:border-[#13293D]/30 transition-colors">2. Direktori Peran</a>
+              <a href="#lapisan-info" class="text-[12px] font-medium px-3 py-1.5 rounded-full bg-white border border-[#13293D]/10 text-[#13293D] hover:border-[#13293D]/30 transition-colors">3. Media Info &amp; Edukasi</a>
+              <a href="#lapisan-market" class="text-[12px] font-medium px-3 py-1.5 rounded-full bg-white border border-[#13293D]/10 text-[#13293D] hover:border-[#13293D]/30 transition-colors">4. Market Hiper-Lokal</a>
+            </div>
+          </div>
+
+          <!-- Right Status Overview Card -->
+          <div class="lg:col-span-5">
+            <div class="card-surface rounded-2xl p-5 sm:p-6">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h2 class="font-display font-bold text-[16px] text-[#13293D]">Ringkasan 4 Status Publik</h2>
+                  <p class="text-[12px] text-[#486075]" id="summary-periode">Periode 2027-01 · Rapor Wilayah</p>
+                </div>
+                <div class="w-9 h-9 rounded-lg bg-[#FAF8F4] border border-[#13293D]/10 flex items-center justify-center text-[#13293D]">
+                  <i data-lucide="bar-chart-3" class="w-4.5 h-4.5"></i>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div class="rounded-xl p-3.5 bg-[#1F6E5C]/8 border border-[#1F6E5C]/20">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-semibold uppercase tracking-wide text-[#1F6E5C]">Tertinggi</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#1F6E5C]"></span>
+                  </div>
+                  <div id="count-tertinggi" class="mt-1.5 font-display font-extrabold text-2xl tabular-nums text-[#13293D]">–</div>
+                  <div class="text-[11px] text-[#486075]">Wilayah rujukan</div>
+                </div>
+
+                <div class="rounded-xl p-3.5 bg-[#D49A2A]/10 border border-[#D49A2A]/25">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-semibold uppercase tracking-wide text-[#9A6B12]">Mengejar</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#D49A2A]"></span>
+                  </div>
+                  <div id="count-mengejar" class="mt-1.5 font-display font-extrabold text-2xl tabular-nums text-[#13293D]">–</div>
+                  <div class="text-[11px] text-[#486075]">Laju tumbuh positif</div>
+                </div>
+
+                <div class="rounded-xl p-3.5 bg-[#2B6CB0]/8 border border-[#2B6CB0]/20">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-semibold uppercase tracking-wide text-[#2B6CB0]">Aksi Persiapan</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#2B6CB0]"></span>
+                  </div>
+                  <div id="count-aksi" class="mt-1.5 font-display font-extrabold text-2xl tabular-nums text-[#13293D]">–</div>
+                  <div class="text-[11px] text-[#486075]">Tahap penguatan</div>
+                </div>
+
+                <div class="rounded-xl p-3.5 bg-[#C05621]/8 border border-[#C05621]/20">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-semibold uppercase tracking-wide text-[#C05621]">Terendah</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#C05621]"></span>
+                  </div>
+                  <div id="count-terendah" class="mt-1.5 font-display font-extrabold text-2xl tabular-nums text-[#13293D]">–</div>
+                  <div class="text-[11px] text-[#486075]">Prioritas angkat bareng</div>
+                </div>
+              </div>
+
+              <div class="mt-3 px-3.5 py-2.5 rounded-xl bg-[#FAF8F4] border border-[#13293D]/10 flex items-center justify-between text-[12px]">
+                <span class="inline-flex items-center gap-2 text-[#486075]">
+                  <i data-lucide="shield-check" class="w-4 h-4 text-[#13293D]"></i>
+                  <span>Data Belum Lengkap (Ambang UU PDP &lt; 10)</span>
+                </span>
+                <span id="count-belum-lengkap" class="font-display font-bold tabular-nums text-[#13293D]">–</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAPISAN 1: Peta Statistik Wilayah -->
+    <section id="lapisan-statistik" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-[0.12em] text-[#B9382C] mb-1">Lapisan 1 · Rapor Wilayah</div>
+          <h2 class="font-display font-extrabold text-2xl text-[#13293D]">Peta Statistik Wilayah</h2>
+          <p class="text-[14px] text-[#486075] mt-1">
+            Indeks keseimbangan 8 aspek kehidupan. Wilayah dengan kurang dari 10 kontributor aktif otomatis disamarkan sesuai prinsip anonimitas UU PDP.
+          </p>
+        </div>
+        <span id="badge-stats-count" class="self-start sm:self-auto text-[12px] font-medium px-3 py-1 rounded-full bg-white border border-[#13293D]/10 text-[#486075] tabular-nums">
+          Memuat…
+        </span>
+      </div>
+
+      <div id="stats-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="card-surface rounded-2xl p-6 text-[13px] text-[#486075]">Memuat data statistik wilayah…</div>
+      </div>
+    </section>
+
+    <!-- LAPISAN 2: Direktori Status & Peran -->
+    <section id="lapisan-direktori" class="bg-white/60 border-y border-[#13293D]/10 scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-[0.12em] text-[#1F6E5C] mb-1">Lapisan 2 · Liga Warga</div>
+            <h2 class="font-display font-extrabold text-2xl text-[#13293D]">Direktori Status &amp; Peran</h2>
+            <p class="text-[14px] text-[#486075] mt-1">
+              Profil opt-in non-PII dengan lencana validasi Level 1–3, dukungan sesama warga, dan status klaim aktif.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5" id="role-filters">
+            <button type="button" data-role="" class="role-btn px-3 py-1.5 rounded-lg text-[12px] font-semibold bg-[#13293D] text-white transition-colors">Semua</button>
+            <button type="button" data-role="umkm" class="role-btn px-3 py-1.5 rounded-lg text-[12px] font-medium bg-white border border-[#13293D]/15 text-[#486075] hover:text-[#13293D] transition-colors">UMKM</button>
+            <button type="button" data-role="komunitas" class="role-btn px-3 py-1.5 rounded-lg text-[12px] font-medium bg-white border border-[#13293D]/15 text-[#486075] hover:text-[#13293D] transition-colors">Komunitas</button>
+            <button type="button" data-role="pendidik" class="role-btn px-3 py-1.5 rounded-lg text-[12px] font-medium bg-white border border-[#13293D]/15 text-[#486075] hover:text-[#13293D] transition-colors">Pendidik</button>
+            <button type="button" data-role="profesional" class="role-btn px-3 py-1.5 rounded-lg text-[12px] font-medium bg-white border border-[#13293D]/15 text-[#486075] hover:text-[#13293D] transition-colors">Profesional</button>
+          </div>
+        </div>
+
+        <div id="directory-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="card-surface rounded-2xl p-6 text-[13px] text-[#486075]">Memuat direktori peran…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAPISAN 3: Media Info & Pendidikan -->
+    <section id="lapisan-info" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-[0.12em] text-[#2B6CB0] mb-1">Lapisan 3 · Media Info</div>
+          <h2 class="font-display font-extrabold text-2xl text-[#13293D]">Media Info, Pendidikan &amp; Polling Warga</h2>
+          <p class="text-[14px] text-[#486075] mt-1">
+            Ringkasan edukasi mikro, kabar positif, agenda gotong royong, dan denyut polling lintas 8 aspek kehidupan.
+          </p>
+        </div>
+        <button
+          type="button"
+          data-open-auth
+          class="self-start sm:self-auto inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#13293D] hover:text-[#B9382C] transition-colors"
+        >
+          <i data-lucide="pen-line" class="w-4 h-4"></i>
+          <span>Kirim Edukasi / Polling</span>
+        </button>
+      </div>
+
+      <div id="info-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="card-surface rounded-2xl p-6 text-[13px] text-[#486075]">Memuat konten media info…</div>
+      </div>
+    </section>
+
+    <!-- LAPISAN 4: Media Market Hiper-Lokal -->
+    <section id="lapisan-market" class="bg-white/60 border-t border-[#13293D]/10 scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="mb-8">
+          <div class="text-[11px] font-bold uppercase tracking-[0.12em] text-[#C05621] mb-1">Lapisan 4 · Bursa Nusa &amp; Aksi Nusa</div>
+          <h2 class="font-display font-extrabold text-2xl text-[#13293D]">Media Market Hiper-Lokal</h2>
+          <p class="text-[14px] text-[#486075] mt-1 max-w-2xl">
+            Bursa kebutuhan, fasilitas warga, dan progres misi kolaboratif Aksi Nusa. Halaman publik menampilkan capaian misi dalam persentase saja — tanpa informasi transaksi di ruang publik.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6">
+          <!-- Bursa Kebutuhan & Fasilitas -->
+          <div class="lg:col-span-7">
+            <div class="flex items-center gap-2 mb-4">
+              <i data-lucide="store" class="w-4.5 h-4.5 text-[#13293D]"></i>
+              <h3 class="font-display font-bold text-[16px] text-[#13293D]">Bursa Kebutuhan &amp; Fasilitas</h3>
+            </div>
+            <div id="market-listings" class="space-y-4">
+              <div class="card-surface rounded-2xl p-6 text-[13px] text-[#486075]">Memuat daftar kebutuhan wilayah…</div>
+            </div>
+          </div>
+
+          <!-- Misi Aksi Nusa (Persentase Saja) -->
+          <div class="lg:col-span-5">
+            <div class="flex items-center gap-2 mb-4">
+              <i data-lucide="flag" class="w-4.5 h-4.5 text-[#B9382C]"></i>
+              <h3 class="font-display font-bold text-[16px] text-[#13293D]">Progres Misi Aksi Nusa</h3>
+            </div>
+            <div id="market-missions" class="space-y-4">
+              <div class="card-surface rounded-2xl p-6 text-[13px] text-[#486075]">Memuat misi Aksi Nusa…</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#13293D] text-[#FAF8F4]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div>
+        <div class="font-display font-extrabold text-lg tracking-tight">
+          Nusa<span class="text-[#E06C5F]">Raya</span>
+          <span class="ml-2 text-[12px] font-normal text-[#FAF8F4]/70">nusaraya.id</span>
+        </div>
+        <p class="mt-1 text-[13px] text-[#FAF8F4]/80">
+          “Dari RW untuk Indonesia — Terdata, Diakui, Saling Mengangkat.”
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 text-[12px] text-[#FAF8F4]/75">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10">
+          <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+          Patuh UU PDP (Ambang ≥ 10)
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10">
+          <i data-lucide="database" class="w-3.5 h-3.5"></i>
+          Data Publik Non-PII
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Placeholder: Masuk / Daftar untuk Berperan (Dihubungkan ke dashboard.html di Tahap 4) -->
+  <div
+    id="auth-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#13293D]/55 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="auth-modal-title"
+  >
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-[#13293D]/10 relative">
+      <button
+        type="button"
+        id="close-auth-modal"
+        class="absolute right-4 top-4 w-8 h-8 rounded-lg hover:bg-[#FAF8F4] flex items-center justify-center text-[#486075] hover:text-[#13293D]"
+        aria-label="Tutup modal"
+      >
+        <i data-lucide="x" class="w-4.5 h-4.5"></i>
+      </button>
+
+      <div class="w-11 h-11 rounded-xl bg-[#FDF2F0] text-[#B9382C] flex items-center justify-center mb-4">
+        <i data-lucide="shield-user" class="w-5 h-5"></i>
+      </div>
+
+      <h3 id="auth-modal-title" class="font-display font-extrabold text-xl text-[#13293D]">
+        Masuk / Daftar untuk Berperan
+      </h3>
+      <p class="mt-2 text-[14px] text-[#486075] leading-relaxed">
+        Untuk mengirim kontribusi wilayah, mengelola profil opt-in, memberi dukungan/sanggahan, atau mengikuti misi Aksi Nusa, Anda akan masuk melalui <strong>Dashboard Warga &amp; Agen</strong>.
+      </p>
+
+      <div class="mt-4 p-3.5 rounded-xl bg-[#FAF8F4] border border-[#13293D]/10 text-[13px] text-[#13293D] space-y-1.5">
+        <div class="font-semibold flex items-center gap-1.5">
+          <i data-lucide="construction" class="w-4 h-4 text-[#D49A2A]"></i>
+          <span>Segera Terhubung di Tahap 4</span>
+        </div>
+        <p class="text-[12px] text-[#486075]">
+          Halaman <code>dashboard.html</code> dan autentikasi sesi RBAC terproteksi Turnstile akan disambungkan pada tahap berikutnya.
+        </p>
+      </div>
+
+      <div class="mt-5 flex flex-col sm:flex-row gap-2.5">
+        <button
+          type="button"
+          id="modal-ok-btn"
+          class="flex-1 bg-[#13293D] hover:bg-[#1E3A54] text-white text-[13px] font-semibold py-2.5 px-4 rounded-lg transition-colors"
+        >
+          Mengerti, Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "nusaraya_province_code";
+      const PROVINCE_NAMES = {
+        "31": "Provinsi DKI Jakarta",
+        "32": "Provinsi Jawa Barat",
+        "": "Seluruh Nasional",
+      };
+      const ASPEK_LABELS = {
+        1: "Ekonomi & Kerja",
+        2: "Pendidikan & Literasi",
+        3: "Kesehatan & Vitalitas",
+        4: "Sosial & Solidaritas",
+        5: "Infrastruktur & Mobilitas",
+        6: "Lingkungan & Ruang Hidup",
+        7: "Budaya, Waktu & Gaya Hidup",
+        8: "Legalitas, Usaha & Kepatuhan",
+      };
+      const STATUS_META = {
+        tertinggi: { label: "Tertinggi", bg: "bg-[#1F6E5C]/10", text: "text-[#1F6E5C]", border: "border-[#1F6E5C]/25", bar: "bg-[#1F6E5C]" },
+        mengejar: { label: "Mengejar", bg: "bg-[#D49A2A]/12", text: "text-[#9A6B12]", border: "border-[#D49A2A]/30", bar: "bg-[#D49A2A]" },
+        aksi_persiapan: { label: "Aksi Persiapan", bg: "bg-[#2B6CB0]/10", text: "text-[#2B6CB0]", border: "border-[#2B6CB0]/25", bar: "bg-[#2B6CB0]" },
+        terendah: { label: "Terendah", bg: "bg-[#C05621]/10", text: "text-[#C05621]", border: "border-[#C05621]/25", bar: "bg-[#C05621]" },
+        belum_lengkap: { label: "Data Belum Lengkap", bg: "bg-[#13293D]/8", text: "text-[#486075]", border: "border-[#13293D]/15", bar: "bg-[#486075]" },
+      };
+      const ROLE_LABELS = {
+        warga: "Warga",
+        pendidik: "Pendidik",
+        profesional: "Profesional",
+        umkm: "UMKM",
+        korporasi: "Korporasi",
+        komunitas: "Komunitas",
+        pejabat_wilayah: "Pejabat Wilayah",
+      };
+      const KONTEN_LABELS = {
+        edukasi: { label: "Edukasi Mikro", color: "bg-[#2B6CB0]/10 text-[#2B6CB0]" },
+        agenda: { label: "Agenda Warga", color: "bg-[#1F6E5C]/10 text-[#1F6E5C]" },
+        polling: { label: "Polling Publik", color: "bg-[#D49A2A]/15 text-[#9A6B12]" },
+        fasilitas: { label: "Fasilitas Publik", color: "bg-[#1F6E5C]/10 text-[#1F6E5C]" },
+        bursa_kebutuhan: { label: "Bursa Kebutuhan", color: "bg-[#C05621]/10 text-[#C05621]" },
+      };
+
+      const state = {
+        provinceCode: loadInitialProvince(),
+        regionId: "",
+        roleFilter: "",
+        rawStats: [],
+        rawDirectory: [],
+        rawInfo: [],
+        rawListings: [],
+        rawMissions: [],
+      };
+
+      function loadInitialProvince() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved !== null && Object.hasOwn(PROVINCE_NAMES, saved)) {
+            return saved;
+          }
+        } catch {
+          // Abaikan jika localStorage diblokir
+        }
+        return "31";
+      }
+
+      function saveProvince(code) {
+        try {
+          localStorage.setItem(STORAGE_KEY, code);
+        } catch {
+          // Abaikan
+        }
+      }
+
+      function escapeHtml(val) {
+        return String(val ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function matchesSelectedRegion(itemRegionId) {
+        if (!state.regionId) return true;
+        if (!itemRegionId) return false;
+        return itemRegionId === state.regionId || itemRegionId.startsWith(state.regionId + ".") || itemRegionId.startsWith(state.regionId + "-");
+      }
+
+      function formatDateId(iso) {
+        if (!iso) return "–";
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return "–";
+        return d.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
+      }
+
+      function humanizeKey(key) {
+        return String(key ?? "").replace(/_/g, " ");
+      }
+
+      async function loadStaticRegions(provinceCode) {
+        const select = document.getElementById("region-filter");
+        select.innerHTML = '<option value="">Semua Wilayah di Cakupan Aktif</option>';
+
+        const codes = provinceCode ? [provinceCode] : ["31", "32"];
+        const loaded = [];
+
+        for (const code of codes) {
+          try {
+            const res = await fetch(`/data/regions/${code}.json`);
+            if (!res.ok) continue;
+            const json = await res.json();
+            if (Array.isArray(json.regions)) {
+              for (const r of json.regions) {
+                loaded.push({ ...r, province_name: json.province_name || code });
+              }
+            }
+          } catch {
+            // Biarkan fallback kosong jika file statis belum tersedia
+          }
+        }
+
+        for (const r of loaded) {
+          const opt = document.createElement("option");
+          opt.value = r.id;
+          const levelTag = String(r.level || "").toUpperCase();
+          opt.textContent = `[${levelTag}] ${r.nama}`;
+          select.appendChild(opt);
+        }
+      }
+
+      async function fetchPublicJson(path) {
+        const res = await fetch(path, { headers: { accept: "application/json" } });
+        if (!res.ok) throw new Error(`HTTP ${res.status} ${path}`);
+        return res.json();
+      }
+
+      async function loadAllData() {
+        const banner = document.getElementById("api-banner");
+        const query = state.provinceCode ? `?province_code=${encodeURIComponent(state.provinceCode)}` : "";
+        const scopeText = PROVINCE_NAMES[state.provinceCode] ?? "Seluruh Nasional";
+        document.getElementById("hero-scope-label").textContent = `Terbuka Awal · ${scopeText}`;
+
+        try {
+          const [statsRes, dirRes, infoRes, marketRes] = await Promise.all([
+            fetchPublicJson(`/api/public/stats${query}`),
+            fetchPublicJson(`/api/public/directory${query}`),
+            fetchPublicJson(`/api/public/info${query}`),
+            fetchPublicJson(`/api/public/market${query}`),
+          ]);
+
+          banner.classList.add("hidden");
+
+          const counts = statsRes.status_counts || {};
+          document.getElementById("summary-periode").textContent = `Periode ${statsRes.periode || "2027-01"} · Rapor Wilayah`;
+          document.getElementById("count-tertinggi").textContent = counts.tertinggi ?? 0;
+          document.getElementById("count-mengejar").textContent = counts.mengejar ?? 0;
+          document.getElementById("count-aksi").textContent = counts.aksi_persiapan ?? 0;
+          document.getElementById("count-terendah").textContent = counts.terendah ?? 0;
+          document.getElementById("count-belum-lengkap").textContent = counts.belum_lengkap ?? 0;
+
+          state.rawStats = Array.isArray(statsRes.data) ? statsRes.data : [];
+          state.rawDirectory = Array.isArray(dirRes.data) ? dirRes.data : [];
+          state.rawInfo = Array.isArray(infoRes.data) ? infoRes.data : [];
+          state.rawListings = Array.isArray(marketRes.bursa_kebutuhan) ? marketRes.bursa_kebutuhan : [];
+          state.rawMissions = Array.isArray(marketRes.aksi_nusa_misi) ? marketRes.aksi_nusa_misi : [];
+
+          renderAll();
+        } catch {
+          banner.classList.remove("hidden");
+          renderOfflineStates();
+        }
+      }
+
+      function renderOfflineStates() {
+        const msg =
+          '<div class="card-surface rounded-2xl p-6 text-[13px] text-[#486075] col-span-full">Menunggu koneksi ke API publik lokal (<code>wrangler dev --local</code>).</div>';
+        document.getElementById("stats-grid").innerHTML = msg;
+        document.getElementById("directory-grid").innerHTML = msg;
+        document.getElementById("info-grid").innerHTML = msg;
+        document.getElementById("market-listings").innerHTML = msg;
+        document.getElementById("market-missions").innerHTML = msg;
+        document.getElementById("badge-stats-count").textContent = "Offline";
+      }
+
+      function renderStats() {
+        const grid = document.getElementById("stats-grid");
+        const items = state.rawStats.filter((r) => matchesSelectedRegion(r.region_id));
+        document.getElementById("badge-stats-count").textContent = `${items.length} wilayah terdata`;
+
+        if (items.length === 0) {
+          grid.innerHTML =
+            '<div class="card-surface rounded-2xl p-6 text-[13px] text-[#486075] col-span-full">Belum ada skor wilayah untuk filter ini.</div>';
+          return;
+        }
+
+        grid.innerHTML = items
+          .map((item) => {
+            const meta = STATUS_META[item.label_status] || STATUS_META.belum_lengkap;
+            const meets = Boolean(item.memenuhi_ambang_privasi);
+
+            if (!meets) {
+              return `
+                <article class="card-surface rounded-2xl p-5 flex flex-col justify-between transition-all">
+                  <div>
+                    <div class="flex items-start justify-between gap-3">
+                      <div>
+                        <div class="text-[11px] font-semibold uppercase tracking-wider text-[#486075]">${escapeHtml(item.region_level)}</div>
+                        <h3 class="font-display font-bold text-[18px] text-[#13293D] mt-0.5">${escapeHtml(item.region_nama)}</h3>
+                        <div class="text-[11px] text-[#486075] font-mono mt-0.5">${escapeHtml(item.kode_wilayah_resmi)}</div>
+                      </div>
+                      <span class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-full border ${meta.bg} ${meta.text} ${meta.border}">
+                        ${escapeHtml(meta.label)}
+                      </span>
+                    </div>
+
+                    <div class="mt-4 p-4 rounded-xl bg-[#FAF8F4] border border-dashed border-[#13293D]/20">
+                      <div class="flex items-center gap-2 text-[12px] font-semibold text-[#13293D]">
+                        <i data-lucide="shield-alert" class="w-4 h-4 text-[#C05621]"></i>
+                        <span>Ambang Anonimitas UU PDP</span>
+                      </div>
+                      <p class="mt-1.5 text-[12px] text-[#486075] leading-relaxed">
+                        Skor disembunyikan sementara untuk menjaga privasi warga. Saat ini terdapat <strong class="tabular-nums text-[#13293D]">${escapeHtml(item.jumlah_kontributor_aktif)}</strong> dari minimal <strong class="tabular-nums text-[#13293D]">10</strong> kontributor aktif.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="mt-4 pt-3 border-t border-[#13293D]/10 flex items-center justify-between">
+                    <span class="text-[12px] text-[#486075] tabular-nums">Butuh ${Math.max(0, 10 - Number(item.jumlah_kontributor_aktif || 0))} kontributor lagi</span>
+                    <button type="button" data-open-auth class="text-[12px] font-semibold text-[#B9382C] hover:underline">Bantu Data Wilayah</button>
+                  </div>
+                </article>
+              `;
+            }
+
+            const aspekEntries = item.skor_aspek ? Object.entries(item.skor_aspek) : [];
+            const miniBars = aspekEntries
+              .slice(0, 4)
+              .map(([k, v]) => {
+                const pct = Math.max(0, Math.min(100, Number(v) || 0));
+                return `
+                  <div>
+                    <div class="flex justify-between text-[11px] mb-1">
+                      <span class="text-[#486075] capitalize">${escapeHtml(humanizeKey(k))}</span>
+                      <span class="font-semibold tabular-nums text-[#13293D]">${pct}</span>
+                    </div>
+                    <div class="h-1.5 rounded-full bg-[#13293D]/10 overflow-hidden">
+                      <div class="h-full rounded-full ${meta.bar}" style="width:${pct}%"></div>
+                    </div>
+                  </div>
+                `;
+              })
+              .join("");
+
+            return `
+              <article class="card-surface rounded-2xl p-5 flex flex-col justify-between transition-all">
+                <div>
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <div class="text-[11px] font-semibold uppercase tracking-wider text-[#486075]">${escapeHtml(item.region_level)}</div>
+                      <h3 class="font-display font-bold text-[18px] text-[#13293D] mt-0.5">${escapeHtml(item.region_nama)}</h3>
+                      <div class="text-[11px] text-[#486075] font-mono mt-0.5">${escapeHtml(item.kode_wilayah_resmi)}</div>
+                    </div>
+                    <span class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-full border ${meta.bg} ${meta.text} ${meta.border}">
+                      ${escapeHtml(meta.label)}
+                    </span>
+                  </div>
+
+                  <div class="mt-4 flex items-end justify-between">
+                    <div>
+                      <div class="text-[11px] uppercase tracking-wider text-[#486075] font-medium">Indeks Keseimbangan</div>
+                      <div class="font-display font-extrabold text-3xl tabular-nums text-[#13293D]">
+                        ${Number(item.score ?? 0).toFixed(1)}
+                        <span class="text-[13px] font-semibold text-[#486075]">/100</span>
+                      </div>
+                    </div>
+                    <div class="text-right">
+                      <div class="text-[12px] font-semibold text-[#1F6E5C] tabular-nums">+${Number(item.laju_pertumbuhan_7h ?? 0).toFixed(1)} / 7 hari</div>
+                      <div class="text-[11px] text-[#486075] tabular-nums">${escapeHtml(item.jumlah_kontributor_aktif)} kontributor aktif</div>
+                    </div>
+                  </div>
+
+                  <div class="mt-4 space-y-2.5">${miniBars}</div>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-[#13293D]/10 flex items-center justify-between text-[12px] text-[#486075]">
+                  <span class="tabular-nums">Peringkat Provinsi <strong class="text-[#13293D]">#${escapeHtml(item.peringkat_provinsi ?? "–")}</strong></span>
+                  <span class="tabular-nums">Nasional <strong class="text-[#13293D]">#${escapeHtml(item.peringkat_nasional ?? "–")}</strong></span>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      function renderDirectory() {
+        const grid = document.getElementById("directory-grid");
+        const items = state.rawDirectory.filter((p) => {
+          if (!matchesSelectedRegion(p.region_id)) return false;
+          if (state.roleFilter && p.kategori_peran !== state.roleFilter) return false;
+          return true;
+        });
+
+        if (items.length === 0) {
+          grid.innerHTML =
+            '<div class="card-surface rounded-2xl p-6 text-[13px] text-[#486075] col-span-full">Tidak ada profil opt-in yang cocok dengan filter ini.</div>';
+          return;
+        }
+
+        grid.innerHTML = items
+          .map((p) => {
+            const lvl = Number(p.level_validasi || 1);
+            const lvlBadge =
+              lvl === 3
+                ? "bg-[#1F6E5C]/12 text-[#1F6E5C] border-[#1F6E5C]/25"
+                : lvl === 2
+                  ? "bg-[#2B6CB0]/10 text-[#2B6CB0] border-[#2B6CB0]/25"
+                  : "bg-[#13293D]/8 text-[#486075] border-[#13293D]/15";
+            const roleText = ROLE_LABELS[p.kategori_peran] || p.kategori_peran;
+
+            return `
+              <article class="card-surface rounded-2xl p-5 flex flex-col justify-between transition-all">
+                <div>
+                  <div class="flex items-start justify-between gap-2">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-[#FAF8F4] border border-[#13293D]/10 text-[#13293D]">
+                      ${escapeHtml(roleText)}
+                    </span>
+                    <span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full border ${lvlBadge}">
+                      <i data-lucide="badge-check" class="w-3.5 h-3.5"></i>
+                      Level ${lvl}
+                    </span>
+                  </div>
+
+                  <h3 class="mt-3 font-display font-bold text-[17px] text-[#13293D] leading-snug">
+                    ${escapeHtml(p.nama_usaha_atau_profesi)}
+                  </h3>
+                  <div class="mt-1 text-[12px] text-[#486075] flex items-center gap-1.5">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0"></i>
+                    <span>${escapeHtml(p.region_nama)}</span>
+                  </div>
+
+                  <p class="mt-3 text-[13px] text-[#486075] leading-relaxed">
+                    ${escapeHtml(p.deskripsi_singkat || "Profil warga terverifikasi opt-in tanpa data pribadi sensitif.")}
+                  </p>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-[#13293D]/10 flex items-center justify-between text-[12px]">
+                  <div class="flex items-center gap-3 text-[#486075] tabular-nums">
+                    <span class="inline-flex items-center gap-1"><i data-lucide="thumbs-up" class="w-3.5 h-3.5 text-[#1F6E5C]"></i>${escapeHtml(p.endorsement_count ?? 0)}</span>
+                    <span class="inline-flex items-center gap-1"><i data-lucide="award" class="w-3.5 h-3.5 text-[#D49A2A]"></i>${escapeHtml(p.score ?? 0)}</span>
+                  </div>
+                  <button type="button" data-open-auth class="text-[12px] font-semibold text-[#13293D] hover:text-[#B9382C]">
+                    Beri Dukungan →
+                  </button>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      function renderInfo() {
+        const grid = document.getElementById("info-grid");
+        const items = state.rawInfo.filter((c) => matchesSelectedRegion(c.region_id));
+
+        if (items.length === 0) {
+          grid.innerHTML =
+            '<div class="card-surface rounded-2xl p-6 text-[13px] text-[#486075] col-span-full">Belum ada konten edukasi, agenda, atau polling untuk cakupan wilayah ini.</div>';
+          return;
+        }
+
+        grid.innerHTML = items
+          .map((c) => {
+            const kMeta = KONTEN_LABELS[c.tipe_konten] || { label: c.tipe_konten, color: "bg-[#13293D]/8 text-[#13293D]" };
+            const aspekName = ASPEK_LABELS[c.aspek_id] || `Aspek ${c.aspek_id}`;
+            const tags = Object.entries(c.payload || {})
+              .slice(0, 3)
+              .map(
+                ([k, v]) =>
+                  `<span class="text-[11px] px-2 py-0.5 rounded bg-[#FAF8F4] border border-[#13293D]/10 text-[#486075]">${escapeHtml(humanizeKey(k))}: <strong class="text-[#13293D]">${escapeHtml(String(v))}</strong></span>`
+              )
+              .join("");
+
+            return `
+              <article class="card-surface rounded-2xl p-5 flex flex-col justify-between transition-all">
+                <div>
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full ${kMeta.color}">${escapeHtml(kMeta.label)}</span>
+                    <span class="text-[11px] font-medium text-[#486075]">${escapeHtml(aspekName)}</span>
+                  </div>
+                  <h3 class="mt-3 font-display font-bold text-[16px] text-[#13293D] leading-snug">${escapeHtml(c.judul)}</h3>
+                  <div class="mt-2 text-[12px] text-[#486075] flex items-center gap-1.5">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                    <span>${escapeHtml(c.region_nama)}</span>
+                  </div>
+                  ${tags ? `<div class="mt-3 flex flex-wrap gap-1.5">${tags}</div>` : ""}
+                </div>
+                <div class="mt-4 pt-3 border-t border-[#13293D]/10 flex items-center justify-between text-[12px] text-[#486075]">
+                  <span class="capitalize">${escapeHtml(c.status_validasi)}</span>
+                  <span class="tabular-nums font-semibold text-[#13293D]">Skor ${escapeHtml(c.score ?? 0)}</span>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      function renderMarket() {
+        const listingsEl = document.getElementById("market-listings");
+        const missionsEl = document.getElementById("market-missions");
+
+        const listings = state.rawListings.filter((c) => matchesSelectedRegion(c.region_id));
+        const missions = state.rawMissions.filter((m) => matchesSelectedRegion(m.region_id));
+
+        if (listings.length === 0) {
+          listingsEl.innerHTML =
+            '<div class="card-surface rounded-2xl p-6 text-[13px] text-[#486075]">Belum ada bursa kebutuhan atau laporan fasilitas pada wilayah terpilih.</div>';
+        } else {
+          listingsEl.innerHTML = listings
+            .map((c) => {
+              const kMeta = KONTEN_LABELS[c.tipe_konten] || { label: c.tipe_konten, color: "bg-[#13293D]/8 text-[#13293D]" };
+              const tags = Object.entries(c.payload || {})
+                .slice(0, 3)
+                .map(
+                  ([k, v]) =>
+                    `<span class="text-[11px] px-2 py-0.5 rounded bg-[#FAF8F4] border border-[#13293D]/10 text-[#486075]">${escapeHtml(humanizeKey(k))}: <strong class="text-[#13293D]">${escapeHtml(String(v))}</strong></span>`
+                )
+                .join("");
+
+              return `
+                <article class="card-surface rounded-2xl p-5 transition-all">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <span class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${kMeta.color}">${escapeHtml(kMeta.label)}</span>
+                      <h4 class="mt-2 font-display font-bold text-[16px] text-[#13293D]">${escapeHtml(c.judul)}</h4>
+                      <div class="mt-1 text-[12px] text-[#486075]">${escapeHtml(c.region_nama)} · ${escapeHtml(ASPEK_LABELS[c.aspek_id] || "")}</div>
+                    </div>
+                    <button type="button" data-open-auth class="shrink-0 text-[12px] font-semibold px-3 py-1.5 rounded-lg border border-[#13293D]/15 hover:bg-[#FAF8F4] text-[#13293D]">
+                      Tanggapi
+                    </button>
+                  </div>
+                  ${tags ? `<div class="mt-3 flex flex-wrap gap-1.5">${tags}</div>` : ""}
+                </article>
+              `;
+            })
+            .join("");
+        }
+
+        if (missions.length === 0) {
+          missionsEl.innerHTML =
+            '<div class="card-surface rounded-2xl p-6 text-[13px] text-[#486075]">Belum ada misi Aksi Nusa aktif pada wilayah terpilih.</div>';
+        } else {
+          missionsEl.innerHTML = missions
+            .map((m) => {
+              const pct = Math.max(0, Math.min(100, Number(m.progres_persen ?? 0)));
+              return `
+                <article class="card-surface rounded-2xl p-5 transition-all">
+                  <div class="flex items-center justify-between gap-2 text-[11px] font-semibold">
+                    <span class="px-2.5 py-0.5 rounded-full bg-[#FDF2F0] text-[#B9382C]">Aksi Nusa · ${escapeHtml(m.status)}</span>
+                    <span class="text-[#486075]">Tenggat ${escapeHtml(formatDateId(m.deadline))}</span>
+                  </div>
+                  <h4 class="mt-2.5 font-display font-bold text-[16px] text-[#13293D] leading-snug">${escapeHtml(m.judul_misi)}</h4>
+                  <p class="mt-1.5 text-[13px] text-[#486075] leading-relaxed">${escapeHtml(m.ringkasan_publik || "")}</p>
+
+                  <!-- Progres Misi (Persen Saja) -->
+                  <div class="mt-4">
+                    <div class="flex items-center justify-between text-[12px] mb-1.5">
+                      <span class="font-medium text-[#486075]">Capaian Misi</span>
+                      <span class="font-display font-extrabold text-[15px] tabular-nums text-[#1F6E5C]">${pct.toFixed(0)}%</span>
+                    </div>
+                    <div class="h-2.5 rounded-full bg-[#13293D]/10 overflow-hidden">
+                      <div class="h-full rounded-full bg-gradient-to-r from-[#1F6E5C] to-[#2B6CB0]" style="width:${pct}%"></div>
+                    </div>
+                  </div>
+
+                  <div class="mt-4 pt-3 border-t border-[#13293D]/10 flex items-center justify-between text-[12px]">
+                    <span class="text-[#486075] tabular-nums"><strong class="text-[#13293D]">${escapeHtml(m.sponsor_count ?? 0)}</strong> pendukung aktif</span>
+                    <button type="button" data-open-auth class="font-semibold text-[#B9382C] hover:underline">
+                      Dukung Misi →
+                    </button>
+                  </div>
+                </article>
+              `;
+            })
+            .join("");
+        }
+      }
+
+      function renderAll() {
+        renderStats();
+        renderDirectory();
+        renderInfo();
+        renderMarket();
+        if (window.lucide) {
+          window.lucide.createIcons();
+        }
+      }
+
+      // Modal Controls
+      const authModal = document.getElementById("auth-modal");
+      function openAuthModal() {
+        authModal.classList.remove("hidden");
+        authModal.classList.add("flex");
+        if (window.lucide) window.lucide.createIcons();
+      }
+      function closeAuthModal() {
+        authModal.classList.add("hidden");
+        authModal.classList.remove("flex");
+      }
+
+      document.addEventListener("click", (e) => {
+        if (e.target.closest("[data-open-auth]")) {
+          window.location.href = "/dashboard.html";
+        }
+      });
+      document.getElementById("close-auth-modal").addEventListener("click", closeAuthModal);
+      document.getElementById("modal-ok-btn").addEventListener("click", closeAuthModal);
+      authModal.addEventListener("click", (e) => {
+        if (e.target === authModal) closeAuthModal();
+      });
+
+      // Province Selectors Sync
+      const desktopSelect = document.getElementById("province-select");
+      const mobileSelect = document.getElementById("province-select-mobile");
+      desktopSelect.value = state.provinceCode;
+      mobileSelect.value = state.provinceCode;
+
+      async function handleProvinceChange(newCode) {
+        state.provinceCode = newCode;
+        state.regionId = "";
+        desktopSelect.value = newCode;
+        mobileSelect.value = newCode;
+        saveProvince(newCode);
+        await loadStaticRegions(newCode);
+        await loadAllData();
+      }
+
+      desktopSelect.addEventListener("change", (e) => handleProvinceChange(e.target.value));
+      mobileSelect.addEventListener("change", (e) => handleProvinceChange(e.target.value));
+
+      // Static Region Filter
+      document.getElementById("region-filter").addEventListener("change", (e) => {
+        state.regionId = e.target.value;
+        renderAll();
+      });
+
+      // Role Filter Pills
+      document.getElementById("role-filters").addEventListener("click", (e) => {
+        const btn = e.target.closest(".role-btn");
+        if (!btn) return;
+        state.roleFilter = btn.dataset.role || "";
+        document.querySelectorAll(".role-btn").forEach((b) => {
+          const active = (b.dataset.role || "") === state.roleFilter;
+          b.className = active
+            ? "role-btn px-3 py-1.5 rounded-lg text-[12px] font-semibold bg-[#13293D] text-white transition-colors"
+            : "role-btn px-3 py-1.5 rounded-lg text-[12px] font-medium bg-white border border-[#13293D]/15 text-[#486075] hover:text-[#13293D] transition-colors";
+        });
+        renderDirectory();
+        if (window.lucide) window.lucide.createIcons();
+      });
+
+      document.getElementById("refresh-btn").addEventListener("click", () => loadAllData());
+
+      // Init
+      if (window.lucide) window.lucide.createIcons();
+      loadStaticRegions(state.provinceCode).then(() => loadAllData());
+    })();
+  </script>
+</body>
+</html>
